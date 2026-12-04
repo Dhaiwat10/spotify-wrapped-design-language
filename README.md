@@ -2,7 +2,7 @@
 
 ![The showcase page: live tiles for the story screens, flowing backgrounds, a trading card, record crate, cover grid and share card, the card pack, year picker, album collage, themes, type and easing curves](showcase.jpg)
 
-A design system measured frame by frame from one screen recording of Spotify Wrapped 2026: 13,987 frames, 60 fps, 233 seconds.
+A design system measured frame by frame from one screen recording of Spotify Wrapped 2026.
 
 This is an unofficial study. It is not affiliated with or endorsed by Spotify.
 
