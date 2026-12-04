@@ -3,11 +3,11 @@ The page for a single song or album: a large square cover, then a label, the tit
 ## Markup
 
 ```html
-<img class="w26-cover" src="…" alt="Slow Orbit by Kite Season">
+<img class="w26-cover" src="…" alt="From the Start by Laufey">
 <div class="w26-songmeta">
   <p class="w26-eyebrow">Your top song</p>
-  <h2 class="w26-h">Slow Orbit</h2>
-  <p class="w26-body w26-body--strong">Kite Season</p>
+  <h2 class="w26-h">From the Start</h2>
+  <p class="w26-body w26-body--strong">Laufey</p>
   <p class="w26-body">You played it <b>212 times</b>.</p>
 </div>
 ```

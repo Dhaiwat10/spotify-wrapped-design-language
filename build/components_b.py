@@ -97,7 +97,7 @@ The giant number of a statistics page, counting up from zero; on the minutes pag
 
 C["StatGrid"] = dict(group="Type and data", height=220, stage="w26-stage--center", subtitle="Label over value, two by two, no boxes",
 body="""
-<div data-theme="coral" style="width:330px"><dl class="w26-stats"><div><dt>Shared artists</dt><dd>41</dd></div><div><dt>Top genre</dt><dd>Dream Pop</dd></div><div><dt>Both loved</dt><dd>Slow Orbit</dd></div><div><dt>Match</dt><dd>87%</dd></div></dl></div>
+<div data-theme="coral" style="width:330px"><dl class="w26-stats"><div><dt>Shared artists</dt><dd>41</dd></div><div><dt>Top genre</dt><dd>Jazz Pop</dd></div><div><dt>Both loved</dt><dd>From the Start</dd></div><div><dt>Match</dt><dd>87%</dd></div></dl></div>
 """,
 readme="""
 A small set of facts as a two-by-two grid of label and value, with no boxes, rules or icons.
@@ -107,7 +107,7 @@ A small set of facts as a two-by-two grid of label and value, with no boxes, rul
 ```html
 <dl class="w26-stats">
   <div><dt>Shared artists</dt><dd>41</dd></div>
-  <div><dt>Top genre</dt><dd>Dream Pop</dd></div>
+  <div><dt>Top genre</dt><dd>Jazz Pop</dd></div>
   …
 </dl>
 ```
@@ -240,12 +240,12 @@ A 48 pt circle with two lines of tiny heavy capitals that sits at the right of t
 C["YearChips"] = dict(group="Actions", height=560, subtitle="Pick a year; the theme, glow and content change together",
 body="""
 <div class="col"><section class="w26-story w26-story--half" id="ys" data-w26-story data-glows data-grain><canvas class="w26-story__art w26-story__art--sharp" data-w26-streaks id="st"></canvas><i class="w26-edgeglow"></i>
-<div class="w26-story__body w26-story__body--top" style="padding-top:200px"><p class="w26-label" style="margin-bottom:18px">Your top song of</p><p class="w26-hero w26-hero--year" id="yr">2019</p><div class="w26-cover w26-ph w26-ph--1" id="cv" style="width:196px;height:196px;margin-top:30px"></div><p class="w26-h w26-h--sm" id="sg" style="margin-top:22px">Slow Orbit</p></div>
+<div class="w26-story__body w26-story__body--top" style="padding-top:200px"><p class="w26-label" style="margin-bottom:18px">Your top song of</p><p class="w26-hero w26-hero--year" id="yr">2019</p><div class="w26-cover w26-ph w26-ph--1" id="cv" style="width:196px;height:196px;margin-top:30px"></div><p class="w26-h w26-h--sm" id="sg" style="margin-top:22px">Blinding Lights</p></div>
 <div class="w26-chips" id="chips" style="position:absolute;left:0;bottom:118px;z-index:3"><div class="w26-chips__row"><button class="w26-chip">2016</button><button class="w26-chip">2017</button><button class="w26-chip">2018</button><button class="w26-chip">2019</button><button class="w26-chip">2020</button><button class="w26-chip">2021</button><button class="w26-chip">2022</button><button class="w26-chip">2023</button><button class="w26-chip">2024</button><button class="w26-chip">2025</button></div></div>
 </section><p class="cap">Tap a year</p></div>
 """,
 script="""
-var songs = ['Paper Rooftops', 'Second Monsoon', 'Glass Harbor', 'Slow Orbit', 'Midnight Chai', 'Low Tide', 'Marigold Hour', 'Static Bloom', 'Night Bus Home', 'Saffron Sky'];
+var songs = ['Starboy', 'HUMBLE.', 'All the Stars', 'Blinding Lights', 'Dákiti', 'Yonaguni', 'Pasoori', 'From the Start', 'Not Like Us', 'DtMF'];   // one per year chip, 2016 to 2025
 var yr = document.getElementById('yr'), sg = document.getElementById('sg'), cv = document.getElementById('cv'), st = document.getElementById('st'), box = [yr, sg, cv];
 if (window.W26) W26.YearChips(document.getElementById('chips'), { start: 3, onChange: function (i, chip, instant) {
   function fill() { yr.textContent = chip.textContent; sg.textContent = songs[i]; cv.className = 'w26-cover w26-ph w26-ph--' + (i % 6 + 1); }
@@ -337,12 +337,18 @@ The three small white aids that tell a person what a page can do: a one-time swi
 - A hint may wiggle its subject once (a collage tile turns 5 degrees, a record sleeve nudges 10 pt) when the timer completes. Once, not on a loop.
 """)
 
-C["RankList"] = dict(group="Lists and media", height=640, stage="w26-stage--center", subtitle="Five ruled rows, one of them playing",
+C["RankList"] = dict(group="Lists and media", height=760, width=900, stage="w26-stage--center", subtitle="Five ruled rows: one playing, or each with a photo",
+css="#rk { display: flex; gap: 64px; align-items: flex-start; justify-content: center; }",
 body="""
+<div id="rk">
 <div data-theme="coral" class="col" style="width:370px"><h2 class="w26-h w26-h--sm" style="color:var(--key);margin-bottom:27px">Your top genres</h2><ol class="w26-ranklist" id="rl"></ol><p class="cap">Tap a row</p></div>
+<div data-theme="coral" class="col" style="width:370px"><h2 class="w26-h w26-h--sm" style="color:var(--key);margin-bottom:27px">Your top artists</h2><ol class="w26-ranklist w26-ranklist--photos" id="rp"></ol><p class="cap">.w26-ranklist--photos</p></div>
+</div>
 """,
 script="""
-var names = ['Dream Pop', 'Soft Rock', 'Indie Folk', 'City Pop', 'Lo-fi Beats'], rl = document.getElementById('rl');
+var names = ['Jazz Pop', 'Hip-Hop', 'Pakistani Pop', 'Synth-Pop', 'Reggaeton'], rl = document.getElementById('rl');
+var artists = ['Laufey', 'Kendrick Lamar', 'Ali Sethi', 'The Weeknd', 'Bad Bunny'], tint = [4, 2, 5, 3, 6];
+document.getElementById('rp').innerHTML = artists.map(function (n, i) { return '<li><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-thumb w26-ph w26-ph--' + tint[i] + '"></span><span class="w26-ranklist__t">' + n + '</span></li>'; }).join('');
 if (window.W26) {
   rl.innerHTML = names.map(function (n, i) { return '<li tabindex="0"' + (i ? '' : ' class="is-active"') + '><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t">' + n + '</span>' + W26.icons.play + '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span></li>'; }).join('');
   rl.addEventListener('click', function (e) { var li = e.target.closest('li'); if (!li) return; [].forEach.call(rl.children, function (c) { c.classList.toggle('is-active', c === li); }); });
@@ -357,7 +363,7 @@ A ranked list of five names in the large display face, separated by hairlines; o
 <ol class="w26-ranklist">
   <li class="is-active">
     <span class="w26-ranklist__n">1</span>
-    <span class="w26-ranklist__t">Dream Pop</span>
+    <span class="w26-ranklist__t">Jazz Pop</span>
     <svg class="w26-ranklist__icon" viewBox="0 0 15 17.3"><path d="M0 0l15 8.65L0 17.3z"/></svg>
     <span class="w26-eq w26-eq--row"></span>
     <span class="w26-ranklist__hint">Tap to change tracks</span>
@@ -365,6 +371,23 @@ A ranked list of five names in the large display face, separated by hairlines; o
   <li>…</li>
 </ol>
 ```
+
+## Photo rows
+
+Add `w26-ranklist--photos` for a list of people, such as top artists: each row carries a round picture between the rank and the name, and no row is active.
+
+```html
+<ol class="w26-ranklist w26-ranklist--photos">
+  <li>
+    <span class="w26-ranklist__n">1</span>
+    <span class="w26-thumb" style="background-image:url(…)"></span>
+    <span class="w26-ranklist__t">Laufey</span>
+  </li>
+  <li>…</li>
+</ol>
+```
+
+Rows are 106 tall, pictures 88 across and fully round, names 22 pt so a fourteen-letter name fits. This variant was composed for the showcase film from the list and the thumb; it was not measured from the recording.
 
 ## Measured
 
@@ -389,14 +412,14 @@ C["TrackList"] = dict(group="Lists and media", height=600, width=1290, subtitle=
 css=".w26-tracklist .w26-thumb { width: var(--thumb); height: var(--thumb); }",
 body="""
 <div class="col" data-theme="coral" style="width:370px"><ol class="w26-tracklist">
-<li><span class="w26-tracklist__n">1</span><span class="w26-thumb w26-ph w26-ph--2"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Slow Orbit</span><span class="w26-tracklist__a">Kite Season</span></span></li>
-<li><span class="w26-tracklist__n">2</span><span class="w26-thumb w26-ph w26-ph--4"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Midnight Chai</span><span class="w26-tracklist__a">Neon Mango</span></span></li>
-<li><span class="w26-tracklist__n">3</span><span class="w26-thumb w26-ph w26-ph--5"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Glass Harbor</span><span class="w26-tracklist__a">Velvet Static</span></span></li>
-<li><span class="w26-tracklist__n">4</span><span class="w26-thumb w26-ph w26-ph--1"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Second Monsoon</span><span class="w26-tracklist__a">Asha &amp; the Loop</span></span></li>
-<li><span class="w26-tracklist__n">5</span><span class="w26-thumb w26-ph w26-ph--6"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Paper Rooftops</span><span class="w26-tracklist__a">Low Tide Radio</span></span></li>
+<li><span class="w26-tracklist__n">1</span><span class="w26-thumb w26-ph w26-ph--2"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">From the Start</span><span class="w26-tracklist__a">Laufey</span></span></li>
+<li><span class="w26-tracklist__n">2</span><span class="w26-thumb w26-ph w26-ph--4"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Not Like Us</span><span class="w26-tracklist__a">Kendrick Lamar</span></span></li>
+<li><span class="w26-tracklist__n">3</span><span class="w26-thumb w26-ph w26-ph--5"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Pasoori</span><span class="w26-tracklist__a">Ali Sethi</span></span></li>
+<li><span class="w26-tracklist__n">4</span><span class="w26-thumb w26-ph w26-ph--1"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Blinding Lights</span><span class="w26-tracklist__a">The Weeknd</span></span></li>
+<li><span class="w26-tracklist__n">5</span><span class="w26-thumb w26-ph w26-ph--6"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">DtMF</span><span class="w26-tracklist__a">Bad Bunny</span></span></li>
 </ol><p class="cap">.w26-tracklist: artwork steps down with rank</p></div>
-<div class="col" style="width:330px;justify-content:center"><ol class="w26-names"><li><i>1</i>Kite Season</li><li><i>2</i>Neon Mango</li><li><i>3</i>Velvet Static</li><li><i>4</i>Asha &amp; the Loop</li><li><i>5</i>Low Tide Radio</li></ol><p class="cap">.w26-names: centred, one line each</p></div>
-<div class="col" data-theme="lime" style="width:330px;justify-content:center"><ol class="w26-pairs"><li><i>1</i><div><b>Saffron Sky</b><span>Kite Season</span></div></li><li><i>2</i><div><b>Night Bus Home</b><span>Neon Mango</span></div></li><li><i>3</i><div><b>Static Bloom</b><span>Velvet Static</span></div></li><li><i>4</i><div><b>Marigold Hour</b><span>Asha &amp; the Loop</span></div></li><li><i>5</i><div><b>Low Tide</b><span>Low Tide Radio</span></div></li></ol><p class="cap">.w26-pairs: title over artist, left aligned</p></div>
+<div class="col" style="width:330px;justify-content:center"><ol class="w26-names"><li><i>1</i>Laufey</li><li><i>2</i>Kendrick Lamar</li><li><i>3</i>Ali Sethi</li><li><i>4</i>The Weeknd</li><li><i>5</i>Bad Bunny</li></ol><p class="cap">.w26-names: centred, one line each</p></div>
+<div class="col" data-theme="lime" style="width:330px;justify-content:center"><ol class="w26-pairs"><li><i>1</i><div><b>Bewitched</b><span>Laufey</span></div></li><li><i>2</i><div><b>GNX</b><span>Kendrick Lamar</span></div></li><li><i>3</i><div><b>Love Language</b><span>Ali Sethi</span></div></li><li><i>4</i><div><b>After Hours</b><span>The Weeknd</span></div></li><li><i>5</i><div><b>Un Verano Sin Ti</b><span>Bad Bunny</span></div></li></ol><p class="cap">.w26-pairs: title over artist, left aligned</p></div>
 """,
 readme="""
 Three ways to set a ranked top five: songs with artwork that shrinks as the rank falls, centred single-line names, and left-aligned title-and-artist pairs.
@@ -406,12 +429,12 @@ Three ways to set a ranked top five: songs with artwork that shrinks as the rank
 ```html
 <ol class="w26-tracklist">
   <li><span class="w26-tracklist__n">1</span><img class="w26-thumb" src="…" alt="">
-      <span class="w26-tracklist__text"><span class="w26-tracklist__t">Slow Orbit</span><span class="w26-tracklist__a">Kite Season</span></span></li>
+      <span class="w26-tracklist__text"><span class="w26-tracklist__t">From the Start</span><span class="w26-tracklist__a">Laufey</span></span></li>
 </ol>
 
-<ol class="w26-names"><li><i>1</i>Kite Season</li>…</ol>
+<ol class="w26-names"><li><i>1</i>Laufey</li>…</ol>
 
-<ol class="w26-pairs"><li><i>1</i><div><b>Saffron Sky</b><span>Kite Season</span></div></li>…</ol>
+<ol class="w26-pairs"><li><i>1</i><div><b>Bewitched</b><span>Laufey</span></div></li>…</ol>
 ```
 
 ## Measured

@@ -5,7 +5,7 @@ The centre of the top bar: a plain white disc while nothing plays, a dark pill w
 ```html
 <div class="w26-nowplaying">
   <span class="w26-eq"></span>
-  <span class="w26-nowplaying__text"><span><b>Slow Orbit</b><span> · Kite Season</span></span></span>
+  <span class="w26-nowplaying__text"><span><b>From the Start</b><span> · Laufey</span></span></span>
 </div>
 <div class="w26-nowplaying is-closed"></div>   <!-- the mark -->
 ```

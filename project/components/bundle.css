@@ -165,6 +165,10 @@
 .w26-ranklist li.is-active .w26-eq { display: inline-flex; }
 .w26-ranklist li.is-active .w26-ranklist__hint { display: block; }
 .w26-ranklist:has(li.is-active:last-child) { border-bottom-color: var(--white); }
+/* photo rows: a round picture between the rank and the name (top artists) */
+.w26-ranklist--photos li, .w26-ranklist--photos li:last-child { grid-template-columns: 30px 104px 1fr; height: 106px; padding-top: 0; cursor: default; }
+.w26-ranklist--photos .w26-thumb { --thumb: 88px; border-radius: var(--radius-pill); }
+.w26-ranklist--photos .w26-ranklist__t { font-size: 22px; line-height: 28px; }
 
 /* centred single-line ranked names (carousel card, playlists) */
 .w26-names { list-style: none; margin: 0; padding: 0; color: var(--key); }

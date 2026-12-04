@@ -14,13 +14,13 @@ body.w26-stage { background: linear-gradient(120deg, var(--ramp-2), var(--ground
 </head>
 <body class="w26-stage w26-stage--center">
 <div class="col"><div class="w26-nowplaying is-closed" id="a"></div><p class="cap">Nothing playing: the mark</p></div>
-<div class="col"><div class="w26-nowplaying"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>Slow Orbit</b><span> · Kite Season</span></span></span></div><p class="cap">Fits: no motion</p></div>
-<div class="col"><div class="w26-nowplaying" id="c"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>The Long Way Home (Monsoon Version)</b><span> · Asha &amp; the Loop</span></span></span></div><p class="cap">Too long: holds, slides once, stops</p></div>
+<div class="col"><div class="w26-nowplaying"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>From the Start</b><span> · Laufey</span></span></span></div><p class="cap">Fits: no motion</p></div>
+<div class="col"><div class="w26-nowplaying" id="c"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>The Long Way Home (Monsoon Version)</b><span> · The Weeknd</span></span></span></div><p class="cap">Too long: holds, slides once, stops</p></div>
 <p class="w26-note"><button class="w26-pill w26-pill--sm" id="tg">Open / close</button></p>
 <script>
 document.getElementById('tg').addEventListener('click', function () {
   var a = document.getElementById('a'), c = document.getElementById('c');
-  if (a.classList.contains('is-closed')) a.__w26.open('Midnight Chai', 'Neon Mango'); else a.__w26.close();
+  if (a.classList.contains('is-closed')) a.__w26.open('Not Like Us', 'Kendrick Lamar'); else a.__w26.close();
   c.__w26.close(); setTimeout(function () { c.__w26.open(); }, 500);
 });
 if (window.W26) W26.mount();

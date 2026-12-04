@@ -5,7 +5,7 @@ A small set of facts as a two-by-two grid of label and value, with no boxes, rul
 ```html
 <dl class="w26-stats">
   <div><dt>Shared artists</dt><dd>41</dd></div>
-  <div><dt>Top genre</dt><dd>Dream Pop</dd></div>
+  <div><dt>Top genre</dt><dd>Jazz Pop</dd></div>
   …
 </dl>
 ```

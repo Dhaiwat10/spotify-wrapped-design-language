@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos for the film</title>
+<style>
+  :root { color-scheme: dark; --bg: #111; --panel: #1b1b1d; --line: #2e2e33; --text: #f2f2f3; --dim: #a0a0a8; --accent: #b9a5ff; --ok: #7ddc9a; --bad: #ff8d85; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; padding: 14px 24px; background: rgba(17,17,17,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 18px; }
+  #tally { color: var(--dim); }
+  #tally b { color: var(--text); }
+  #target { margin-left: auto; padding: 4px 12px; border-radius: 999px; background: #262236; color: var(--accent); font-size: 14px; }
+  #target b { color: #fff; }
+  main { padding: 8px 24px 48px; max-width: 1320px; margin: 0 auto; }
+  h2 { margin: 28px 0 4px; font-size: 15px; }
+  .hint { margin: 0 0 14px; color: var(--dim); font-size: 13px; max-width: 76ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 14px; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 16px 14px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+  .slot.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .slot.over { border-color: var(--accent); background: #232033; }
+  .slot:not(.has):not(.sel) { cursor: pointer; }
+  .pic { position: relative; width: 200px; height: 200px; flex: none; border: 2px dashed #4a4a52; background: #141416 center / cover no-repeat; display: grid; place-items: center; color: var(--dim); font-size: 13px; overflow: hidden; }
+  .artist .pic { border-radius: 50%; }
+  .song .pic { border-radius: 4px; }
+  .sel:not(.has) .pic { border-color: var(--accent); color: var(--accent); }
+  .has .pic { border: 2px solid transparent; cursor: grab; touch-action: none; }
+  .has .pic.drag { cursor: grabbing; }
+  .has .pic span { display: none; }
+  .busy .pic { opacity: 0.45; }
+  .pic:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .name { font-weight: 650; font-size: 15px; }
+  .sub { color: var(--dim); font-size: 13px; margin-top: -7px; }
+  .where { font-size: 12px; color: var(--dim); }
+  .where.close { color: var(--accent); }
+  .zoom { display: none; align-items: center; gap: 8px; width: 200px; font-size: 12px; color: var(--dim); }
+  .has .zoom { display: flex; }
+  .zoom input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  .zoom output { width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 8px; min-height: 30px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  button.act { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: #26262a; color: var(--text); cursor: pointer; }
+  button.act:hover { border-color: #55555e; }
+  .msg { font-size: 12px; min-height: 16px; color: var(--dim); }
+  .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+  kbd { font: inherit; padding: 0 5px; border: 1px solid #4a4a52; border-radius: 4px; background: #222; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Photos for the film</h1>
+  <span id="tally"></span>
+  <span id="target" role="status"></span>
+</header>
+<main>
+  <h2>Artists</h2>
+  <p class="hint"><b>Add:</b> copy an image anywhere, then press <kbd>⌘V</kbd> here. It goes into the outlined slot, and the outline moves to the next empty one. Click an empty slot to paste there instead. Dropping a file on a slot or choosing one also works.<br><b>Crop:</b> drag the photo to move it, use the slider (or pinch) to zoom. What you see in the frame is what the film shows.</p>
+  <div class="grid" id="artists"></div>
+  <h2>Songs</h2>
+  <p class="hint">Shown as a square cover. The album collage tiles reuse these.</p>
+  <div class="grid" id="songs"></div>
+</main>
+<input type="file" id="file" accept="image/*">
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var slots = [], photos = {}, els = {}, picking = null, sel = null, ZMAX = 4;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  function api(method, url, body, type) {
+    return fetch(url, { method: method, body: body, headers: type ? { 'content-type': type } : {} }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; }); });
+  }
+  var byId = function (id) { return slots.filter(function (s) { return s.id === id; })[0]; };
+  /* the frame is square, so "cover" is 100% on the photo's short side; zoom multiplies that */
+  function bgSize(p) { if (!p.w || !p.h) return 'cover'; var z = (p.z || 1) * 100; return p.w >= p.h ? 'auto ' + z + '%' : z + '% auto'; }
+  function show(s) { var p = photos[s.id], pic = els[s.id].querySelector('.pic'); pic.style.backgroundSize = bgSize(p); pic.style.backgroundPosition = p.x + '% ' + p.y + '%'; els[s.id].querySelector('output').textContent = (p.z || 1).toFixed(1) + '×'; }
+  function paint(s) {
+    var el = els[s.id], p = photos[s.id], pic = el.querySelector('.pic'), on = sel === s.id;
+    el.classList.toggle('has', !!p); el.classList.toggle('sel', on);
+    pic.style.backgroundImage = p ? 'url(/photos/' + p.file + '?v=' + p.v + ')' : '';
+    if (p) { show(s); el.querySelector('.zoom input').value = p.z || 1; } else { pic.style.backgroundSize = ''; pic.style.backgroundPosition = ''; }
+    pic.querySelector('span').textContent = on ? 'Paste with ⌘V, or drop' : 'Click, then paste';
+    el.querySelector('.row').innerHTML = p && !on ? '<button class="act" data-a="replace">Replace</button><button class="act" data-a="remove">Remove</button>'
+      : '<button class="act" data-a="file">Choose file</button>' + (p ? '<button class="act" data-a="cancel">Keep this one</button>' : '');
+  }
+  function status() {
+    var n = slots.filter(function (s) { return photos[s.id]; }).length, t = byId(sel);
+    $('#tally').innerHTML = '<b>' + n + '</b> of ' + slots.length + ' added. Empty slots keep their gradient.';
+    $('#target').innerHTML = t ? '⌘V pastes into <b></b>' : 'Click a slot to paste into it'; if (t) $('#target b').textContent = t.name + (photos[t.id] ? ' (replaces it)' : '');
+  }
+  function select(id) { var old = sel; sel = id; if (old && byId(old)) paint(byId(old)); if (id) paint(byId(id)); status(); }
+  function nextEmpty(after) { var i = slots.indexOf(after); for (var k = 1; k <= slots.length; k++) { var s = slots[(i + k) % slots.length]; if (!photos[s.id]) return s.id; } return null; }
+  function say(id, text, cls) { var m = els[id].querySelector('.msg'); m.textContent = text || ''; m.className = 'msg ' + (cls || ''); }
+  function upload(s, file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { say(s.id, 'That file is not an image.', 'bad'); return; }
+    els[s.id].classList.add('busy'); say(s.id, 'Saving…');
+    api('POST', '/api/upload?slot=' + s.id, file, file.type).then(function (j) {
+      photos = j.photos; say(s.id, 'Saved. Drag and zoom to crop.', 'ok');
+      if (sel === s.id) select(nextEmpty(s)); else { paint(s); status(); }
+      paint(s);
+    }).catch(function (e) { say(s.id, e.message, 'bad'); }).then(function () { els[s.id].classList.remove('busy'); });
+  }
+  var timers = {};
+  function save(s) { clearTimeout(timers[s.id]); timers[s.id] = setTimeout(function () { var p = photos[s.id]; if (!p) return; api('POST', '/api/position?slot=' + s.id + '&x=' + p.x.toFixed(1) + '&y=' + p.y.toFixed(1) + '&z=' + (p.z || 1).toFixed(2)).catch(function (e) { say(s.id, e.message, 'bad'); }); }, 250); }
+  /* zoom about the middle of the frame: the point under the centre stays put */
+  function zoomTo(s, z) {
+    var p = photos[s.id], S = els[s.id].querySelector('.pic').clientWidth; if (!p || !p.w) return;
+    z = clamp(z, 1, ZMAX);
+    var k = Math.max(S / p.w, S / p.h), W0 = p.w * k * (p.z || 1), H0 = p.h * k * (p.z || 1), W1 = p.w * k * z, H1 = p.h * k * z;
+    var cx = ((W0 - S) * p.x / 100 + S / 2) / W0, cy = ((H0 - S) * p.y / 100 + S / 2) / H0;
+    p.x = W1 - S > 1 ? clamp((cx * W1 - S / 2) / (W1 - S) * 100, 0, 100) : 50;
+    p.y = H1 - S > 1 ? clamp((cy * H1 - S / 2) / (H1 - S) * 100, 0, 100) : 50;
+    p.z = z; show(s); els[s.id].querySelector('.zoom input').value = z; save(s);
+  }
+  function build(s) {
+    var el = document.createElement('div'); el.className = 'slot ' + s.kind; els[s.id] = el;
+    el.innerHTML = '<div class="pic"><span></span></div><div class="name"></div><div class="sub"></div><div class="where"></div><label class="zoom">Zoom<input type="range" min="1" max="' + ZMAX + '" step="0.01" value="1"><output></output></label><div class="row"></div><div class="msg" role="status"></div>';
+    el.querySelector('.name').textContent = s.name; el.querySelector('.sub').textContent = s.sub;
+    var w = el.querySelector('.where'); w.textContent = s.where; if (/^Close-up/.test(s.where)) w.classList.add('close');
+    var pic = el.querySelector('.pic'), start = null;
+    function pick() { picking = s; $('#file').value = ''; $('#file').click(); }
+    el.addEventListener('click', function (e) { if (!photos[s.id] && !e.target.closest('button')) select(s.id); });
+    el.querySelector('.row').addEventListener('click', function (e) {
+      var a = e.target.getAttribute('data-a');
+      if (a === 'file') pick();
+      if (a === 'replace') { select(s.id); say(s.id, 'Paste, drop or choose the new photo.'); }
+      if (a === 'cancel') { select(nextEmpty(s)); say(s.id, ''); }
+      if (a === 'remove') api('DELETE', '/api/photo?slot=' + s.id).then(function (j) { photos = j.photos; say(s.id, 'Removed'); select(s.id); }).catch(function (e) { say(s.id, e.message, 'bad'); });
+    });
+    ['dragenter', 'dragover'].forEach(function (n) { el.addEventListener(n, function (e) { e.preventDefault(); el.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { el.addEventListener(n, function (e) { e.preventDefault(); el.classList.remove('over'); }); });
+    el.addEventListener('drop', function (e) { upload(s, e.dataTransfer.files[0]); });
+    /* drag moves the photo inside its frame; the position is kept as the two background-position percentages */
+    pic.addEventListener('pointerdown', function (e) { var p = photos[s.id]; if (!p) return; start = { x: e.clientX, y: e.clientY, px: p.x, py: p.y }; pic.setPointerCapture(e.pointerId); pic.classList.add('drag'); });
+    pic.addEventListener('pointermove', function (e) {
+      var p = photos[s.id]; if (!start || !p || !p.w) return;
+      var S = pic.clientWidth, k = Math.max(S / p.w, S / p.h) * (p.z || 1), ox = p.w * k - S, oy = p.h * k - S;
+      p.x = ox > 1 ? clamp(start.px - (e.clientX - start.x) / ox * 100, 0, 100) : 50;
+      p.y = oy > 1 ? clamp(start.py - (e.clientY - start.y) / oy * 100, 0, 100) : 50;
+      show(s);
+    });
+    function end() { if (!start) return; start = null; pic.classList.remove('drag'); save(s); }
+    pic.addEventListener('pointerup', end); pic.addEventListener('pointercancel', end);
+    el.querySelector('.zoom input').addEventListener('input', function () { zoomTo(s, +this.value); });
+    pic.addEventListener('wheel', function (e) { if (!photos[s.id] || !e.ctrlKey) return; e.preventDefault(); zoomTo(s, (photos[s.id].z || 1) * Math.exp(-e.deltaY * 0.01)); }, { passive: false });   // trackpad pinch arrives as ctrl+wheel
+    $(s.kind === 'artist' ? '#artists' : '#songs').appendChild(el);
+    paint(s);
+  }
+  $('#file').addEventListener('change', function () { if (picking) upload(picking, this.files[0]); });
+  ['dragover', 'drop'].forEach(function (n) { addEventListener(n, function (e) { e.preventDefault(); }); });   // a missed drop must not navigate away
+  addEventListener('paste', function (e) {
+    var cd = e.clipboardData, file = null, i;
+    if (cd) { for (i = 0; i < cd.files.length && !file; i++) if (/^image\//.test(cd.files[i].type)) file = cd.files[i]; for (i = 0; cd.items && i < cd.items.length && !file; i++) if (cd.items[i].kind === 'file' && /^image\//.test(cd.items[i].type)) file = cd.items[i].getAsFile(); }
+    e.preventDefault();
+    var t = byId(sel);
+    if (!t) { $('#target').textContent = 'Click a slot first, then paste'; return; }
+    if (!file) { say(t.id, 'No image on the clipboard. Use “Copy Image”, not “Copy Image Address”.', 'bad'); return; }
+    upload(t, file);
+  });
+  api('GET', '/api/state').then(function (j) { slots = j.slots; photos = j.photos; slots.forEach(build); select(nextEmpty(slots[slots.length - 1])); });
+})();
+</script>
+</body>
+</html>

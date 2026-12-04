@@ -14,11 +14,11 @@
 </head>
 <body class="w26-stage">
 <div class="col"><section class="w26-story w26-story--half" id="ys" data-w26-story data-glows data-grain><canvas class="w26-story__art w26-story__art--sharp" data-w26-streaks id="st"></canvas><i class="w26-edgeglow"></i>
-<div class="w26-story__body w26-story__body--top" style="padding-top:200px"><p class="w26-label" style="margin-bottom:18px">Your top song of</p><p class="w26-hero w26-hero--year" id="yr">2019</p><div class="w26-cover w26-ph w26-ph--1" id="cv" style="width:196px;height:196px;margin-top:30px"></div><p class="w26-h w26-h--sm" id="sg" style="margin-top:22px">Slow Orbit</p></div>
+<div class="w26-story__body w26-story__body--top" style="padding-top:200px"><p class="w26-label" style="margin-bottom:18px">Your top song of</p><p class="w26-hero w26-hero--year" id="yr">2019</p><div class="w26-cover w26-ph w26-ph--1" id="cv" style="width:196px;height:196px;margin-top:30px"></div><p class="w26-h w26-h--sm" id="sg" style="margin-top:22px">Blinding Lights</p></div>
 <div class="w26-chips" id="chips" style="position:absolute;left:0;bottom:118px;z-index:3"><div class="w26-chips__row"><button class="w26-chip">2016</button><button class="w26-chip">2017</button><button class="w26-chip">2018</button><button class="w26-chip">2019</button><button class="w26-chip">2020</button><button class="w26-chip">2021</button><button class="w26-chip">2022</button><button class="w26-chip">2023</button><button class="w26-chip">2024</button><button class="w26-chip">2025</button></div></div>
 </section><p class="cap">Tap a year</p></div>
 <script>
-var songs = ['Paper Rooftops', 'Second Monsoon', 'Glass Harbor', 'Slow Orbit', 'Midnight Chai', 'Low Tide', 'Marigold Hour', 'Static Bloom', 'Night Bus Home', 'Saffron Sky'];
+var songs = ['Starboy', 'HUMBLE.', 'All the Stars', 'Blinding Lights', 'Dákiti', 'Yonaguni', 'Pasoori', 'From the Start', 'Not Like Us', 'DtMF'];   // one per year chip, 2016 to 2025
 var yr = document.getElementById('yr'), sg = document.getElementById('sg'), cv = document.getElementById('cv'), st = document.getElementById('st'), box = [yr, sg, cv];
 if (window.W26) W26.YearChips(document.getElementById('chips'), { start: 3, onChange: function (i, chip, instant) {
   function fill() { yr.textContent = chip.textContent; sg.textContent = songs[i]; cv.className = 'w26-cover w26-ph w26-ph--' + (i % 6 + 1); }

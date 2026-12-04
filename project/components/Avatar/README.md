@@ -3,7 +3,7 @@ A circular portrait wrapped in a soft ring that runs through five colours from t
 ## Markup
 
 ```html
-<div class="w26-avatar"><img src="…" alt="Kite Season"></div>
+<div class="w26-avatar"><img src="…" alt="Laufey"></div>
 <div class="w26-avatar" style="--size: 64px">…</div>
 ```
 

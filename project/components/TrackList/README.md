@@ -5,12 +5,12 @@ Three ways to set a ranked top five: songs with artwork that shrinks as the rank
 ```html
 <ol class="w26-tracklist">
   <li><span class="w26-tracklist__n">1</span><img class="w26-thumb" src="…" alt="">
-      <span class="w26-tracklist__text"><span class="w26-tracklist__t">Slow Orbit</span><span class="w26-tracklist__a">Kite Season</span></span></li>
+      <span class="w26-tracklist__text"><span class="w26-tracklist__t">From the Start</span><span class="w26-tracklist__a">Laufey</span></span></li>
 </ol>
 
-<ol class="w26-names"><li><i>1</i>Kite Season</li>…</ol>
+<ol class="w26-names"><li><i>1</i>Laufey</li>…</ol>
 
-<ol class="w26-pairs"><li><i>1</i><div><b>Saffron Sky</b><span>Kite Season</span></div></li>…</ol>
+<ol class="w26-pairs"><li><i>1</i><div><b>Bewitched</b><span>Laufey</span></div></li>…</ol>
 ```
 
 ## Measured

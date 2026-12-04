@@ -1,0 +1,137 @@
+{
+ "artist-kendrick-lamar": {
+  "file": "artist-kendrick-lamar.jpg",
+  "v": 1796389114524,
+  "w": 320,
+  "h": 320,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "artist-laufey": {
+  "file": "artist-laufey.jpg",
+  "v": 1796389129713,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "artist-ali-sethi": {
+  "file": "artist-ali-sethi.jpg",
+  "v": 1796389140268,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "artist-the-weeknd": {
+  "file": "artist-the-weeknd.jpg",
+  "v": 1796389177156,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "artist-bad-bunny": {
+  "file": "artist-bad-bunny.jpg",
+  "v": 1796389215810,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-from-the-start": {
+  "file": "song-from-the-start.jpg",
+  "v": 1796389243279,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-blinding-lights": {
+  "file": "song-blinding-lights.jpg",
+  "v": 1796389255344,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-dtmf": {
+  "file": "song-dtmf.jpg",
+  "v": 1796389264013,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-not-like-us": {
+  "file": "song-not-like-us.jpg",
+  "v": 1796389340547,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-pasoori": {
+  "file": "song-pasoori.jpg",
+  "v": 1796389350392,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-starboy": {
+  "file": "song-starboy.jpg",
+  "v": 1796389382780,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-humble": {
+  "file": "song-humble.jpg",
+  "v": 1796389391987,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-dakiti": {
+  "file": "song-dakiti.jpg",
+  "v": 1796389407011,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-yonaguni": {
+  "file": "song-yonaguni.jpg",
+  "v": 1796389424512,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ },
+ "song-all-the-stars": {
+  "file": "song-all-the-stars.jpg",
+  "v": 1796389441964,
+  "w": 640,
+  "h": 640,
+  "z": 1,
+  "x": 50,
+  "y": 50
+ }
+}

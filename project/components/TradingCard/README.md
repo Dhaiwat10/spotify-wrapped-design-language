@@ -13,7 +13,7 @@ A collectable card for a top artist: a portrait in a chrome ring, a huge condens
         <span class="w26-card__role">TOP ARTIST</span>
         <span class="w26-card__score">NO. 1</span>
       </div>
-      <h3 class="w26-card__name">Kite Season</h3><i class="w26-card__rule"></i>
+      <h3 class="w26-card__name">Laufey</h3><i class="w26-card__rule"></i>
       <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>20,736</dd></div>…</dl>
       <i class="w26-card__glitter"></i>
     </div>

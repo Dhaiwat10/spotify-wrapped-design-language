@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrapped ’26 Study: cut 2</title>
+<link rel="stylesheet" href="../project/tokens.css">
+<link rel="stylesheet" href="../project/components/bundle.css">
+<script src="../project/components/bundle.js"></script>
+<style>
+/* Cut 2, no text: one frame -> snap out to a sea of live pieces -> dive into another -> an accelerating glide along its row -> one frame again.
+   1920x1080. Camera and drift are pure functions of time; ?capture hides the mockup chrome. */
+:root { color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #0a0a0a; overflow: hidden; }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+.disp { font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); }
+
+#view { position: absolute; inset: 0 0 64px 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; overflow: hidden; background: #0d0d0d; }
+#cam { position: absolute; inset: 0; transform-origin: 960px 540px; will-change: transform; }
+#world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.rowx { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.veil { position: absolute; left: -14000px; top: -200px; width: 44000px; height: 1300px; background: #0d0d0d; z-index: 5; pointer-events: none; }
+.tile.solo { z-index: 6; }
+
+.tile { position: absolute; top: 0; height: 874px; border-radius: 46px; overflow: hidden; background: var(--surface); color: var(--key); box-shadow: 0 0 0 1.5px var(--card-stroke); isolation: isolate; }
+.tile.phone { width: 402px; background: var(--ground); }
+.tile.phone > .w26-story { position: absolute; left: 0; top: 0; }
+.tile .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 2; }
+.tile .cap { font: 400 22px/26px var(--font-body); color: var(--white-muted); letter-spacing: 0.02em; }
+.sc { position: relative; flex: none; width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
+.sc > * { position: absolute; left: 0; top: 0; transform: scale(var(--k)); transform-origin: 0 0; }
+
+/* type tile */
+.t-type .big { font-weight: 900; font-size: 500px; line-height: 0.82; letter-spacing: -0.03em; }
+.t-type .cap { margin-top: 44px; }
+/* ramp tile */
+.t-ramp .bars { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; }
+.t-ramp .bars i { flex: 1; }
+.t-ramp .disc { position: absolute; left: 50%; top: 50%; width: 210px; height: 210px; margin: -105px; border-radius: 50%; background: var(--key); box-shadow: 0 0 0 14px var(--ground), 0 0 120px var(--key-glow); z-index: 2; }
+/* curve tile */
+.t-curve .plot { position: relative; width: 520px; height: 520px; border-left: 3px solid var(--track); border-bottom: 3px solid var(--track); box-sizing: border-box; }
+.t-curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.t-curve .ref { fill: none; stroke: var(--card-stroke); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.t-curve .line { fill: none; stroke: var(--key); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.t-curve .cx, .t-curve .cy { position: absolute; inset: 0; }
+.t-curve .dot { position: absolute; left: -19px; bottom: -19px; width: 38px; height: 38px; border-radius: 50%; background: var(--white); }
+.t-curve .nm { margin-top: 56px; font-weight: 900; font-size: 44px; line-height: 48px; }
+.t-curve .cap { margin-top: 10px; }
+/* controls tile */
+.t-ctl .mid { gap: 56px; }
+.t-ctl .w26-chips__row { display: flex; gap: 8px; }
+.t-ctl .eq { display: flex; align-items: center; gap: 24px; }
+/* end tile */
+.t-end h1 { margin: 0; font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: -0.02em; }
+.t-end .url { margin-top: 60px; display: inline-flex; align-items: center; height: 92px; padding: 0 48px; border-radius: 999px; background: var(--white); color: var(--on-white); font: 700 32px/1 var(--font-body); }
+.t-end .credit { margin: 54px 0 0; font: 400 25px/34px var(--font-body); color: var(--white-muted); }
+.t-end canvas { position: absolute; left: -3%; top: -6%; width: 106%; height: 112%; filter: blur(12px); }
+/* field art keeps its middle dark for copy, so an art-only tile shows one half of the field, enlarged */
+.t-art canvas { position: absolute; left: -4%; width: 108%; height: 216%; filter: blur(14px); }
+.t-art--lo canvas { bottom: -6%; }
+.t-art--hi canvas { top: -6%; }
+.t-art--all canvas { top: -6%; height: 112%; }
+/* frames tile */
+.t-count .num { margin: 0; font-family: var(--font-display); font-stretch: var(--stretch-hero); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: 250px; line-height: 190px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.t-count .w26-label { font-size: 30px; line-height: 36px; margin: 0 0 56px; }
+.t-count .cap { margin-top: 56px; font-size: 28px; line-height: 34px; color: inherit; }
+
+/* film overlays */
+#vig { position: absolute; inset: 0; pointer-events: none; z-index: 6; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.5) 100%); }
+/* specimen labels are text: off in this cut */
+.t-type .cap, .t-curve .nm, .t-curve .cap { display: none; }
+
+/* mockup chrome: not part of the film */
+#hud { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px; box-sizing: border-box; background: #0a0a0a; color: #d8d8d8; font: 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; }
+#hud .tag { padding: 3px 8px; border-radius: 4px; background: #333; color: #fff; letter-spacing: 0.08em; }
+#hud b { color: #fff; }
+#hud .sp { flex: 1; }
+#hud button { font: inherit; color: #fff; background: #2a2a2a; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+#bar { position: absolute; left: 0; right: 0; bottom: 64px; height: 6px; background: #222; z-index: 9; cursor: pointer; }
+#bar b { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+body.capture #hud, body.capture #bar { display: none; }
+body.capture #view { inset: 0; }
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+  <div id="cam"><div id="world"></div></div>
+  <div id="vig"></div>
+</div></div>
+<div id="bar"><b></b></div>
+<div id="hud"><span class="tag">CUT 2</span><b id="h-phase"></b><span id="h-time"></span><span class="sp"></span><button id="h-restart">Restart</button><button id="h-play">Pause</button></div>
+
+<script>
+(function () {
+  'use strict';
+  var CAPTURE = /[?&]capture/.test(location.search);
+  var AT = /[?&]t=([\d.]+)/.exec(location.search);
+  if (CAPTURE) document.body.classList.add('capture');
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var world = $('#world'), camEl = $('#cam'), THEMES = ['lilac', 'coral', 'lime'];
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function bez(x1, y1, x2, y2) {                       // cubic-bezier as a function of progress
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var lo = 0, hi = 1, s = x;
+      for (var i = 0; i < 24; i++) { s = (lo + hi) / 2; var bx = 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s; if (bx < x) lo = s; else hi = s; }
+      return 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+    };
+  }
+  var E_ZOOM = bez(0.7, 0, 0.16, 1), E_GLIDE = bez(0.62, 0, 0.12, 1), E_TEXT = bez(0.2, 0.7, 0.1, 1);
+
+  /* ---------- the pieces ---------- */
+  var HEAD = ['New year, same<br>old favourites?', 'You went deep<br>this year.', 'Some songs<br>just stuck.', 'One genre<br>led the way.', 'The year,<br>in albums.', 'Then came<br>the summer.'];
+  /* real artists and songs; the numbers stay invented. Photos are optional, see PHOTOS below */
+  var GENRES = ['Jazz Pop', 'Hip-Hop', 'Pakistani Pop', 'Synth-Pop', 'Reggaeton'];
+  var ARTISTS = ['Laufey', 'Kendrick Lamar', 'Ali Sethi', 'The Weeknd', 'Bad Bunny'];
+  var SONGS = [['From the Start', 'Laufey'], ['Not Like Us', 'Kendrick Lamar'], ['Pasoori', 'Ali Sethi'], ['Blinding Lights', 'The Weeknd'], ['DtMF', 'Bad Bunny']];
+  var BYYEAR = { 2016: 'Starboy', 2017: 'HUMBLE.', 2019: 'Blinding Lights', 2020: 'Dákiti', 2021: 'Yonaguni', 2022: 'Pasoori', 2023: 'From the Start', 2024: 'Not Like Us', 2025: 'DtMF' }, YEARS = Object.keys(BYYEAR).map(Number);
+  var STATS = [['20,736', '0.5', 'Jan 3', '148', '41 days', 'July'], ['14,102', '2', 'Feb 11', '96', '23 days', 'May'], ['9,480', '1', 'Mar 2', '61', '17 days', 'August'], ['8,215', '4', 'Jan 19', '74', '12 days', 'March'], ['6,930', '6', 'Apr 7', '52', '9 days', 'October']];
+  var uid = 0;
+  /* photos added through photo-upload.html: photos/manifest.json maps a slot ("artist-laufey", "song-pasoori") to its file and its position in the frame */
+  var PHOTOS = {}; try { var xr = new XMLHttpRequest(); xr.open('GET', 'photos/manifest.json?' + Date.now(), false); xr.send(); if (xr.status === 200) PHOTOS = JSON.parse(xr.responseText); } catch (e) {}
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  /* class and style attributes for a photo slot: the photo if one was added (cropped as set on the upload page; every frame is square), else gradient n */
+  function pic(kind, name, n, cls, style) { var p = PHOTOS[kind + '-' + slug(name)]; return 'class="' + (cls ? cls + ' ' : '') + (p ? '' : 'w26-ph w26-ph--' + n) + '" style="' + (style || '') + (p ? ';background-image:url(photos/' + p.file + '?v=' + p.v + ');background-position:' + p.x + '% ' + p.y + '%;background-size:' + (!p.w || !p.h ? 'cover' : p.w >= p.h ? 'auto ' + (p.z || 1) * 100 + '%' : (p.z || 1) * 100 + '% auto') : '') + '"'; }
+  var COVERS = ['From the Start', 'Blinding Lights', 'DtMF', 'Not Like Us', 'Pasoori', 'Starboy', 'HUMBLE.', 'Dákiti', 'Yonaguni'], cg = 0;
+  function story(inner, attrs) { return { w: 402, cls: 'phone', html: '<section class="w26-story" ' + (attrs || '') + '>' + inner + '</section>' }; }
+  var P = {
+    teaser: function (i, kind) { return story('<canvas class="w26-story__art" data-kind="' + kind + '"></canvas><i class="w26-grain"></i><div class="w26-story__body"><h2 class="w26-h" data-reveal="title">' + HEAD[i % HEAD.length] + '</h2><p class="w26-body" data-reveal="fade">Let’s take a look.</p></div>', 'data-timer="1800" data-next'); },
+    count: function (n, label, kind) { return story('<canvas class="w26-story__art" data-kind="' + (kind || 'rings') + '"></canvas><i class="w26-grain"></i><div class="w26-story__body w26-story__body--count"><div class="w26-count"><p class="w26-label" data-reveal>' + label + '</p><p class="w26-hero" data-w26-count="' + n + '" data-reveal>0</p></div><p class="w26-body" data-reveal="fade" data-delay="1400">You leaned on songs<br>from the <b>late 90s</b>.</p></div>', 'data-next data-share="Share this story"'); },
+    list: function () { return story('<i class="w26-grain"></i><div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top genres</h2><ol class="w26-ranklist">' + GENRES.map(function (g, k) { return '<li' + (k === 0 ? ' class="is-active"' : '') + ' data-reveal><span class="w26-ranklist__n">' + (k + 1) + '</span><span class="w26-ranklist__t">' + g + '</span>' + (k === 0 ? '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span>' : '') + '</li>'; }).join('') + '</ol></div>', 'data-glows data-timer="3000" data-next data-now="' + SONGS[2].join('|') + '"'); },
+    artists: function () { return story('<i class="w26-grain"></i><div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top artists</h2><ol class="w26-ranklist w26-ranklist--photos">' + ARTISTS.map(function (a, k) { return '<li data-reveal><span class="w26-ranklist__n">' + (k + 1) + '</span><span ' + pic('artist', a, [4, 2, 5, 3, 6][k], 'w26-thumb') + '></span><span class="w26-ranklist__t">' + a + '</span></li>'; }).join('') + '</ol></div>', 'data-glows data-timer="3000" data-next data-now="' + SONGS[1].join('|') + '"'); },
+    song: function (ph, k) { var sg = SONGS[(k || 0) % SONGS.length]; return story('<i class="w26-grain"></i><div class="w26-story__body w26-story__body--top" style="padding-top:150px"><div ' + pic('song', sg[0], ph, 'w26-cover', 'margin-bottom:34px') + ' data-reveal></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>' + sg[0] + '</h2><p class="w26-body w26-body--strong" data-reveal>' + sg[1] + '</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>214 times</b>.</p></div></div>', 'data-glows data-timer="4100" data-next data-share="Share this story" data-badge="TOP|20" data-now="' + sg.join('|') + '"'); },
+    year: function (y) { return story('<canvas class="streaks" style="position:absolute;inset:0;width:100%;height:100%;filter:blur(1.5px)"></canvas><i class="w26-edgeglow"></i><div class="w26-story__body"><p class="w26-hero w26-hero--year" data-reveal>' + y + '</p><div ' + pic('song', BYYEAR[y], 4, 'w26-cover', 'width:190px;height:190px;margin:26px 0') + ' data-reveal></div><p class="w26-h w26-h--sm" data-reveal>' + BYYEAR[y] + '</p></div>', 'data-bar="none"'); },
+    portal: function () { return story('<canvas class="w26-story__art" data-kind="portal"></canvas><i class="w26-grain"></i><div class="w26-portal"></div><div class="w26-story__body"><h2 class="w26-h" data-reveal="title">Step<br>through.</h2></div>', 'data-next'); },
+    type: function (txt, cap, style) { return { w: 940, cls: 't-type', html: '<div class="w26-glows"></div><div class="mid"><span class="big disp" data-reveal="title" style="' + (style || '') + '">' + txt + '</span><span class="cap" data-reveal="fade">' + cap + '</span></div>' }; },
+    ramp: function () { var b = ''; for (var i = 1; i <= 8; i++) b += '<i style="background:var(--ramp-' + i + ')"></i>'; return { w: 470, cls: 't-ramp', html: '<div class="bars">' + b + '</div>' }; },
+    curve: function (name, dur) { return { w: 874, cls: 't-curve', curve: [name, dur], html: '<div class="mid"><div class="plot"></div><div class="nm disp">' + name + '</div><div class="cap"></div></div>' }; },
+    card: function (k) { k = (k || 0) % ARTISTS.length; var nm = ARTISTS[k], st = STATS[k], fs = nm.length > 11 ? ' style="font-size:' + Math.floor(60 * 11.4 / nm.length) + 'px"' : ''; return { w: 720, cls: 't-card', html: '<div class="w26-glows"></div><div class="mid"><div class="sc" style="--w:325px;--h:455px;--k:1.6"><div class="w26-cardscene"><i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i><i class="w26-sparkle" style="right:-14px;top:84px;z-index:60;transform:scale(0.45)"></i><div class="w26-card"><div class="w26-card__face"><div class="w26-card__photo"><span ' + pic('artist', nm, 4) + '></span></div><div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. ' + (k + 1) + '</span></div><h3 class="w26-card__name"' + fs + '>' + nm + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>Minutes</dt><dd>' + st[0] + '</dd></div><div><dt>Top fan</dt><dd>' + st[1] + '<small>%</small></dd></div></dl><i class="w26-card__glitter"></i></div><div class="w26-card__face w26-card__face--back"><div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. ' + (k + 1) + '</span></div><h3 class="w26-card__name">' + nm.replace(' ', '<br>') + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>First played</dt><dd>' + st[2] + '</dd></div><div><dt>Songs played</dt><dd>' + st[3] + '</dd></div><div><dt>Longest streak</dt><dd>' + st[4] + '<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>' + st[5] + '</dd></div></dl></div></div></div></div></div>' }; },
+    pack: function () { return { w: 640, cls: 't-pack', html: '<div class="w26-glows"></div><div class="mid"><div class="sc" style="--w:353px;--h:524px;--k:1.42"><div class="w26-pack"><div class="w26-pack__strip"></div><div class="w26-pack__body"><h3 class="w26-pack__title">Your<br>Top 5<br>Artists</h3><span class="w26-pack__lockup">2026 <em>RECAP</em></span><p class="w26-pack__caption">Card pack<span>#1-5</span></p></div></div></div></div>' }; },
+    collage: function () { var c = cg++ * 2; return { w: 760, cls: 't-collage', html: '<div class="mid"><div class="sc" style="--w:354px;--h:300px;--k:1.85"><div class="w26-collage w26-collage--tilt">' + [4, 2, 5, 3, 6].map(function (n, j) { return '<div ' + pic('song', COVERS[(c + j) % COVERS.length], n) + ' data-reveal="tile"></div>'; }).join('') + '</div></div></div>' }; },
+    ctl: function () { return { w: 640, cls: 't-ctl', html: '<div class="mid"><div class="sc" style="--w:163px;--h:48px;--k:2.2" data-reveal="scale"><button class="w26-pill">Share this story</button></div><div class="sc" style="--w:236px;--h:32px;--k:2.0" data-reveal><div class="w26-chips__row"><button class="w26-chip">2024</button><button class="w26-chip is-on">2025</button><button class="w26-chip">2026</button></div></div><div class="eq" data-reveal><div class="sc" style="--w:48px;--h:48px;--k:2.2"><button class="w26-badge">TOP<b>20</b></button></div><div class="sc" style="--w:48px;--h:48px;--k:2.2"><button class="w26-iconbtn" data-icon="down"></button></div></div></div>' }; },
+    art: function (kind, w) { return { w: w || 874, cls: 't-art t-art--' + (kind === 'portal' ? 'all' : kind === 'fan' ? 'lo' : (uid++ % 2 ? 'hi' : 'lo')), html: '<canvas data-kind="' + kind + '"></canvas><i class="w26-grain"></i>' }; },
+    frames: function () { return { w: 1180, cls: 't-count', html: '<div class="w26-glows"></div><div class="mid"><p class="w26-label" data-reveal>One screen recording</p><p class="num" data-reveal data-count="13987">13,987</p><p class="cap" data-reveal="fade">frames, measured one by one</p></div>' }; },
+    end: function () { return { w: 1560, cls: 't-end', html: '<canvas data-kind="arcs"></canvas><i class="w26-grain"></i><div class="mid"><h1 class="disp" data-reveal="title">Wrapped ’26 Study</h1><span class="url" data-reveal="scale">wrapped.dhaiwat.com</span><p class="credit" data-reveal="fade">An unofficial study of Spotify Wrapped 2026. Not affiliated with Spotify.</p></div>' }; }
+  };
+  var AA = function (v) { return [P.type('Aa', 'Wide · 125% · 900'), P.type('Aa', 'Condensed · 62%', 'font-stretch:var(--stretch-condensed)')][v % 2]; };   // letters only: a tile holding a bare number read as an empty frame
+  var CURVES = [['ease-out', 'dur-enter'], ['ease-push', 'dur-push'], ['ease-in-out', 'dur-zoom'], ['ease-count', 'dur-count'], ['ease-flip', 'dur-flip']];
+
+  /* ---------- timing (seconds) ---------- */
+  var Z_IN = 1.0, Z_G = 0.98, Z_WIDE = 0.285;
+  var TA = 1.25, TW = 1.5, TD = 4.7, DIVE = 0.8, TG = TD + DIVE;            // anticipation, whip out, dive, first landing
+  var GL = ['g1', 'g2', 'g3', 'g4', 'g5'], REST = [0.62, 0.54, 0.46, 0.4, 0.34], MOVE = 0.44, RUN = 1.5, END = 1.7;   // rests get shorter: the glide accelerates
+  var ARR = [TG], DEP = [];
+  GL.forEach(function (id, i) { DEP[i] = ARR[i] + REST[i]; if (i < GL.length - 1) ARR[i + 1] = DEP[i] + MOVE; });
+  var TR = DEP[GL.length - 1], TF = TR + RUN, TOTAL = TF + END;
+
+  /* the hero row is authored; the other six are filled from a rotating mix */
+  var HERO = [
+    P.teaser(5, 'fan'), P.collage(), P.art('rings', 874), P.card(1), AA(0), P.teaser(3, 'blobs'), P.song(2, 0),
+    { id: 'h0', th: 'coral', t: P.count(64, 'Your taste, in years') },         // its neighbours are phones of the same size, so it stays the centre piece
+    P.artists(), P.teaser(1, 'fan'), P.pack(),                                 // right of the opening frame: all five artists, with their photos
+    { id: 'g1', t: P.teaser(0, 'arcs') },
+    { id: 'g2', t: P.portal() },
+    { id: 'g3', t: P.card(0) },
+    { id: 'g4', t: P.year(2019) },
+    { id: 'g5', t: P.collage() },
+    P.art('fan', 874), P.song(4, 3), P.card(3), P.teaser(2, 'blobs'), AA(1), P.pack(), P.art('arcs', 640), P.list(), P.teaser(4, 'rings'),
+    { id: 'fin', t: P.song(5, 4) },                                             // the film ends on a screen it has not shown yet
+    P.year(2024), P.teaser(4, 'fan'), P.art('blobs', 874), P.collage()
+  ];
+  function filler(r, n) {
+    var seq = [], k = r * 3;
+    var K = ['arcs', 'rings', 'blobs', 'fan'], AW = [874, 1180, 640];
+    var mix = [
+      function (i) { return P.teaser(i, K[i % 4]); }, function (i) { return P.art(K[(i + 1) % 4], AW[i % 3]); }, function (i) { return P.count([48, 12, 37, 91][i % 4], ['Top artists', 'Months on repeat', 'New genres', 'Days in a row'][i % 4], ['rings', 'blobs', 'fan'][i % 3]); },
+      function (i) { return AA(i); }, function (i) { return P.portal(); }, function (i) { return P.card(i); },
+      function (i) { return P.teaser(i + 3, K[(i + 2) % 4]); }, function (i) { return P.year(YEARS[i % YEARS.length]); }, function (i) { return P.art(K[(i + 3) % 4], AW[(i + 1) % 3]); },
+      function (i) { return P.pack(); }, function (i) { return P.teaser(i + 1, K[(i + 3) % 4]); }, function (i) { return P.collage(); },
+      function (i) { return P.count([27, 83][i % 2], ['Albums on repeat', 'Late nights'][i % 2], 'arcs'); }, function (i) { return P.song(2 + i % 5, i); }, function (i) { return AA(i + 2); },
+      function (i) { return P.art(i % 2 ? 'portal' : K[i % 4], AW[(i + 2) % 3]); }, function (i) { return i % 2 ? P.art(K[i % 4], 874) : P.curve.apply(null, CURVES[i % 5]); }, function (i) { return i % 2 ? P.list() : P.teaser(i + 2, K[i % 4]); }
+    ];
+    for (var i = 0; i < n; i++) seq.push(mix[(i * 5 + k * 7) % mix.length](i + k));
+    return seq;
+  }
+  var GAP = 84, PITCH = 874 + GAP, ROWS = 7, HR = 3, ids = {}, rows = [], stories = [], cards = [], reveals = [], tiles = [];
+  var COUNT = [22, 22, 38, 0, 38, 22, 22], SPEED = [120, -90, 140, 0, -130, 100, -110], SURGE = [1400, -1100, 900, 0, -1000, 1200, -1300];
+  for (var r = 0; r < ROWS; r++) {
+    var row = document.createElement('div'); row.className = 'rowx'; world.appendChild(row);
+    var list = r === HR ? HERO : filler(r, COUNT[r]), x = 0, items = [];
+    list.forEach(function (it, i) {
+      var t = it.t || it, el = document.createElement('div');
+      el.className = 'tile ' + t.cls; el.style.width = t.w + 'px'; el.style.left = x + 'px';
+      el.setAttribute('data-theme', it.th || THEMES[(Math.floor((i + r * 2) / 3) + r) % 3]);     // themes run in chapters of three
+      el.innerHTML = t.html; row.appendChild(el);
+      var rec = { el: el, x: x, w: t.w, cx: x + t.w / 2, t: t, r: r }; items.push(rec); tiles.push(rec);
+      if (it.id) ids[it.id] = rec;
+      x += t.w + GAP;
+    });
+    rows.push({ el: row, items: items, width: x, y: (r - HR) * PITCH - 437, shift: 0, speed: SPEED[r], surge: SURGE[r] });
+  }
+  // the hero row puts h0 at x = 0; every other row is placed so it still covers the frame after all its travel
+  rows[HR].shift = -ids.h0.cx;
+  var veil = document.createElement('div'); veil.className = 'veil'; rows[HR].el.appendChild(veil); ids.h0.el.classList.add('solo'); ids.fin.el.classList.add('solo');
+  var wideX = rows[HR].shift + (ids.h0.cx + ids.g1.cx) / 2;
+  rows.forEach(function (rw, r) { if (r !== HR) rw.shift = wideX - 4800 - Math.max(0, rw.speed * TOTAL + rw.surge) - [130, 310, 60, 0, 420, 180, 250][r]; });
+  function wx(rec) { return rows[HR].shift + rec.cx; }
+  function rowOff(r, t) { var rw = rows[r]; return rw.shift + rw.speed * t + (t > TW ? rw.surge * (1 - Math.exp(-(t - TW) / 0.45)) : 0); }
+
+  /* bring every piece to life */
+  $$('canvas[data-kind]').forEach(function (c, i) { W26.FieldArt(c, { kind: c.getAttribute('data-kind'), time: i * 1.7 }); });
+  $$('.w26-grain').forEach(function (g) { g.__w26 = W26.Grain(g); });
+  $$('.w26-eq').forEach(function (e) { e.__w26 = W26.Equalizer(e); });
+  $$('[data-icon]').forEach(function (b) { b.innerHTML = W26.icons[b.getAttribute('data-icon')]; });
+  $$('canvas.streaks').forEach(function (c, i) { var s = W26.Streaks(c, {}); c.__s = s; setInterval(function () { s.warp(true); setTimeout(function () { s.warp(false); }, 1600); }, 5200 + i * 700); });
+  $$('.w26-story').forEach(function (s) { W26.Story(s); stories.push(s); });
+  $$('.w26-card').forEach(function (c) { cards.push(c); });
+  $$('.t-curve').forEach(function (tile, i) {
+    var name = $('.nm', tile).textContent, spec = CURVES.filter(function (c) { return c[0] === name; })[0], cs = getComputedStyle(document.documentElement);
+    var e = cs.getPropertyValue('--' + spec[0]).trim(), c = (e.match(/-?[\d.]+/g) || [0, 0, 1, 1]).map(Number), dur = parseFloat(cs.getPropertyValue('--' + spec[1]));
+    $('.cap', tile).textContent = Math.round(dur) + ' ms';
+    $('.plot', tile).innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ref" d="M0 100 L100 0"/><path class="line" d="M0 100 C' + c[0] * 100 + ' ' + (100 - c[1] * 100) + ' ' + c[2] * 100 + ' ' + (100 - c[3] * 100) + ' 100 0"/></svg><i class="cx"><i class="cy"><b class="dot"></b></i></i>';
+    var CYC = 2600, o = Math.min(0.9, dur / CYC), opt = { duration: CYC, iterations: Infinity, delay: -i * 400 };
+    $('.cx', tile).animate([{ transform: 'translateX(0)', easing: 'linear', offset: 0 }, { transform: 'translateX(100%)', offset: o }, { transform: 'translateX(100%)', offset: 1 }], opt);
+    $('.cy', tile).animate([{ transform: 'translateY(0)', easing: e, offset: 0 }, { transform: 'translateY(-100%)', offset: o }, { transform: 'translateY(-100%)', offset: 1 }], opt);
+  });
+  $$('.tile:not(.phone)').forEach(function (t) { if ($('[data-reveal]', t)) reveals.push(t); });
+  function playTile(rec) { var s = $('.w26-story', rec.el); if (s) W26.play(s); else W26.Reveal(rec.el); var n = $('[data-count]', rec.el); if (n) countTo(n); }
+  function countTo(n) { var to = +n.getAttribute('data-count'), t0 = performance.now(); (function tick(now) { var p = Math.min(1, (now - t0) / 2200); n.textContent = Math.round(W26.ease.count(p) * to).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); })(t0); }
+  stories.forEach(function (s) { W26.play(s); }); reveals.forEach(function (t) { W26.Reveal(t); });
+
+
+  /* ---------- the camera: world point (x, y) sits at screen centre, zoom z, roll r degrees ---------- */
+  var X = {}; ['h0', 'g1', 'g2', 'g3', 'g4', 'g5', 'fin'].forEach(function (k) { X[k] = wx(ids[k]); });
+  function spring(tau) { if (tau <= 0) return 0; var l = 4.5, w = 5.5; return 1 - Math.exp(-l * tau) * (Math.cos(w * tau) + l / w * Math.sin(w * tau)); }   // ~8% overshoot
+  var E_DIVE = bez(0.62, -0.2, 0.14, 1.03), E_SNAP = bez(0.68, 0, 0.12, 1.16), E_RUN = bez(0.5, 0, 0.08, 1);
+  function kWide(t) { return 1 + 0.10 * clamp((t - TW) / (TD - TW), 0, 1); }                    // the wide shot never stops pushing in
+  function zoomPath(fx, zT, zW, e) {            // e = 0: tight on fx.  e = 1: the wide shot.  The focus slides in a straight line on screen.
+    var z = Math.exp(lerp(Math.log(zT), Math.log(zW), e));
+    return { x: fx - e * (fx - wideX) * zW / z, y: 0, z: z, r: 0 };
+  }
+  function cam(t) {
+    var c, p, q, i;
+    if (t < TW) {                                // one frame: slow push, then a short wind-up
+      var z0 = t < TA ? lerp(0.99, 1.06, t / TA) : lerp(1.06, 1.13, Math.pow((t - TA) / (TW - TA), 2));
+      return { x: X.h0, y: 0, z: Z_IN * z0, r: 0 };
+    }
+    if (t < TD) {                                // snap out on a spring, roll, keep pushing
+      var e = spring(t - TW); c = zoomPath(X.h0, Z_IN * 1.13, Z_WIDE * kWide(t), e);
+      c.r = -5 * e - 2.5 * (t - TW) / (TD - TW); return c;
+    }
+    if (t < TG) {                                // pull back a touch, then dive
+      var e2 = 1 - E_DIVE((t - TD) / DIVE); c = zoomPath(X.g1, Z_G, Z_WIDE * kWide(TD), e2);
+      c.r = -7.5 * e2; return c;
+    }
+    if (t < TR) {
+      for (i = 0; i < GL.length; i++) {
+        if (t < DEP[i]) { p = (t - ARR[i]) / REST[i]; return { x: X[GL[i]] + 14 * p, y: 0, z: Z_G * (1 + 0.03 * p), r: 0 }; }
+        if (t < ARR[i + 1]) { p = (t - DEP[i]) / MOVE; q = E_SNAP(p); return { x: lerp(X[GL[i]] + 14, X[GL[i + 1]], q), y: 0, z: Z_G * lerp(1.03, 1, q) * (1 - 0.10 * Math.sin(Math.PI * p)), r: 1.6 * Math.sin(Math.PI * p) }; }
+      }
+    }
+    if (t < TF) { p = (t - TR) / RUN; q = E_RUN(p); var hump = Math.sin(Math.PI * Math.pow(p, 0.7)); return { x: lerp(X.g5 + 14, X.fin, q), y: 0, z: Z_G * lerp(1.03, 1, q) * (1 - 0.30 * hump), r: 2.5 * hump }; }
+    p = clamp((t - TF) / END, 0, 1);
+    return { x: X.fin, y: 0, z: Z_G * (1 + 0.085 * p), r: 0 };
+  }
+  // how far the picture moves in one 60th of a second, in stage pixels: the renderer uses it to decide how much motion blur a frame needs
+  function toScreen(c, wxp, wyp) { var a = c.r * Math.PI / 180, dx = (wxp - c.x) * c.z, dy = (wyp - c.y) * c.z; return [960 + dx * Math.cos(a) - dy * Math.sin(a), 540 + dx * Math.sin(a) + dy * Math.cos(a)]; }
+  function toWorld(c, sx, sy) { var a = -c.r * Math.PI / 180, dx = sx - 960, dy = sy - 540; return [c.x + (dx * Math.cos(a) - dy * Math.sin(a)) / c.z, c.y + (dx * Math.sin(a) + dy * Math.cos(a)) / c.z]; }
+  function speedAt(t) {
+    var dt = 1 / 60, a = cam(t), b = cam(t + dt), m = 0;
+    [[0, 0], [1920, 0], [0, 1080], [1920, 1080], [960, 540]].forEach(function (s) { var w = toWorld(a, s[0], s[1]), s2 = toScreen(b, w[0], w[1]); m = Math.max(m, Math.hypot(s2[0] - s[0], s2[1] - s[1])); });
+    if (t > TW - dt && t < TG) rows.forEach(function (rw, r) { m = Math.max(m, Math.abs(rowOff(r, t + dt) - rowOff(r, t)) * a.z); });
+    return m;
+  }
+
+  /* ---------- things that happen at a moment ---------- */
+  var EVENTS = [], seed = 7;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  function pulse(rec, amt) { rec.el.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + (1 - amt) + ')', offset: 0.28 }, { transform: 'scale(' + (1 + amt * 0.3) + ')', offset: 0.68 }, { transform: 'scale(1)' }], { duration: 560, easing: 'cubic-bezier(0.2,0.7,0.2,1)' }); }
+  function nextTheme(rec) { rec.el.setAttribute('data-theme', THEMES[(THEMES.indexOf(rec.el.getAttribute('data-theme')) + 1) % 3]); }
+  function flip(rec) { var c = $('.w26-card', rec.el); if (c) c.classList.toggle('is-flipped'); }
+  function ripple(t0, delay, act) {              // run act on every piece in the wide shot, each after its own delay
+    tiles.forEach(function (rec) {
+      var px = rowOff(rec.r, t0) + rec.cx, py = rows[rec.r].y + 437; if (Math.abs(px - wideX) > 4500 || rec === ids.h0) return;
+      EVENTS.push({ t: t0 + delay(px, py), fn: function () { act(rec); } });
+    });
+  }
+  EVENTS.push({ t: 0.05, fn: function () { var n = $('[data-w26-count]', ids.h0.el); n.textContent = '0'; W26.CountUp(n, {}); } });   // the centre number runs up in place; nothing slides in
+  ripple(TW - 0.05, function () { return rnd() * 0.5; }, playTile);                                                              // everything is mid-entrance as the sea appears
+  ripple(2.5, function (px, py) { return Math.hypot(px - wideX, py) / 7500; }, function (rec) { pulse(rec, 0.10); nextTheme(rec); playTile(rec); });        // a ring out from the centre, changing every key colour
+  ripple(3.4, function (px, py) { return (px - wideX + 4500) / 9000 * 0.7 + Math.abs(py) / 9000; }, function (rec) { pulse(rec, 0.08); flip(rec); nextTheme(rec); playTile(rec); });   // a sweep left to right, turning the cards
+  ripple(4.25, function (px, py) { return Math.hypot(px - X.g1, py) / 9500; }, function (rec) { pulse(rec, 0.12); playTile(rec); });   // a ring out from the piece the camera is about to dive into
+  GL.forEach(function (id, i) { EVENTS.push({ t: ARR[i] - (i === 0 ? 0.6 : 0.5), fn: function () { playTile(ids[id]); } }); });
+  EVENTS.push({ t: ARR[2] + 0.08, fn: function () { flip(ids.g3); } });
+  EVENTS.push({ t: ARR[3] - 0.25, fn: function () { var c = $('canvas.streaks', ids.g4.el); if (c && c.__s) { c.__s.warp(true); setTimeout(function () { c.__s.warp(false); }, 1400); } } });
+  /* the pieces next to the last frame are left settled: restarted, they would still be mid-entrance at the edge of the final shot */
+  rows[HR].items.forEach(function (rec) { if (rec.cx > ids.g5.cx && rec.cx < ids.fin.cx && (rec.cx - ids.g5.cx) / (ids.fin.cx - ids.g5.cx) < 0.8) EVENTS.push({ t: TR + 0.05 + (rec.cx - ids.g5.cx) / (ids.fin.cx - ids.g5.cx) * 0.75, fn: function () { playTile(rec); flip(rec); } }); });
+  EVENTS.push({ t: TR + 0.25, fn: function () { playTile(ids.fin); } });   // played while still far off screen, so it is settled when the camera gets there
+  EVENTS.sort(function (a, b) { return a.t - b.t; });
+  var ev = 0;
+
+  function phase(t) { return t < TW ? 'One frame' : t < TD ? 'The sea' : t < TG ? 'Dive in' : t < TR ? 'Glide' : t < TF ? 'Run' : 'One frame'; }
+  function render(t) {
+    var c = cam(t);
+    world.style.transform = 'translate(' + (960 - c.x * c.z).toFixed(2) + 'px,' + (540 - c.y * c.z).toFixed(2) + 'px) scale(' + c.z.toFixed(5) + ')';
+    camEl.style.transform = 'rotate(' + c.r.toFixed(3) + 'deg)';
+    rows.forEach(function (rw, r) { rw.el.style.transform = 'translate(' + rowOff(r, t).toFixed(2) + 'px,' + rw.y + 'px)'; });
+    var show = 1;                                  // every shot shows its neighbours, the first and last included
+    veil.style.opacity = (1 - show).toFixed(3); veil.style.display = show >= 1 ? 'none' : '';
+    rows.forEach(function (rw, r) { if (r !== HR) rw.el.style.opacity = show.toFixed(3); });
+    while (ev < EVENTS.length && EVENTS[ev].t <= t) EVENTS[ev++].fn();
+    if (!CAPTURE) { $('#bar b').style.transform = 'scaleX(' + (t / TOTAL) + ')'; $('#h-time').textContent = t.toFixed(1) + ' / ' + TOTAL.toFixed(1) + ' s'; $('#h-phase').textContent = phase(t); }
+  }
+
+  /* player */
+  var PRE = 3.6, t = 0, playing = true, prev = 0, started = false, first = 0;     // pre-roll: seconds for every entrance to finish before the film starts
+  function fit() { var v = $('#view'), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080); $('#stage').style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+  function seek(to) { t = clamp(to, 0, TOTAL); ev = 0; while (ev < EVENTS.length && EVENTS[ev].t < t) ev++; render(t); }
+  function frame(now) {
+    if (!started) { started = true; prev = now; first = now; }
+    if (now - first < PRE * 1000 && !AT) { prev = now; render(0); requestAnimationFrame(frame); return; }
+    var dt = (now - prev) / 1000; prev = now;
+    if (playing) { t += Math.min(dt, 0.1); if (t >= TOTAL) { if (CAPTURE) { t = TOTAL; playing = false; window.__done = true; } else seek(0); } }
+    render(t);
+    requestAnimationFrame(frame);
+  }
+  window.__seek = seek; window.__total = TOTAL; window.__preroll = PRE + 0.05; window.__t = function () { return t; }; window.__speedAt = speedAt;
+  var go = function () { render(0); if (AT) { playing = false; seek(+AT[1]); } window.__ready = true; requestAnimationFrame(frame); };
+  /* start only once the fonts and every added photo are decoded, so no frame is shot with a hole in it */
+  var waits = Object.keys(PHOTOS).map(function (k) { var im = new Image(); im.src = 'photos/' + PHOTOS[k].file + '?v=' + PHOTOS[k].v; return im.decode().catch(function () {}); });
+  if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+  Promise.all(waits).then(go, go);
+  if (!CAPTURE) {
+    $('#h-play').onclick = function () { playing = !playing; this.textContent = playing ? 'Pause' : 'Play'; };
+    $('#h-restart').onclick = function () { seek(0); };
+    $('#bar').onclick = function (e) { seek(e.offsetX / this.clientWidth * TOTAL); };
+    addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); $('#h-play').click(); } else if (e.key === 'ArrowRight') seek(t + 1); else if (e.key === 'ArrowLeft') seek(t - 1); });
+  }
+})();
+</script>
+</body>
+</html>

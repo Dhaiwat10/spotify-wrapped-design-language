@@ -5,7 +5,7 @@ A small card naming one track, pinned to a spot in a photographic scene; the chi
 ```html
 <div class="w26-songchip is-active">
   <img class="w26-thumb" src="…" alt="">
-  <span><b>Midnight Chai</b><span>Neon Mango</span></span>
+  <span><b>Not Like Us</b><span>Kendrick Lamar</span></span>
 </div>
 ```
 

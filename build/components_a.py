@@ -188,7 +188,7 @@ A tall capsule outlined twice in neon, with ramp-coloured bands radiating from i
 
 C["Story"] = dict(group="Story frame", height=580, width=760, subtitle="The 402 by 874 page and its fixed chrome",
 body="""
-<div class="col"><section class="w26-story w26-story--half" data-w26-story data-w26-play data-art="arcs" data-grain data-now="Slow Orbit|Kite Season" data-timer="3000" data-next data-share="Share this story" data-badge="TOP|20"><div class="w26-story__body"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>Slow Orbit</h2><p class="w26-body" data-reveal="fade">You played it <b>212 times</b>.</p></div></section><p class="cap">Type on field art</p></div>
+<div class="col"><section class="w26-story w26-story--half" data-w26-story data-w26-play data-art="arcs" data-grain data-now="From the Start|Laufey" data-timer="3000" data-next data-share="Share this story" data-badge="TOP|20"><div class="w26-story__body"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>From the Start</h2><p class="w26-body" data-reveal="fade">You played it <b>212 times</b>.</p></div></section><p class="cap">Type on field art</p></div>
 <div class="col"><section class="w26-story w26-story--half" data-theme="coral" data-w26-story data-w26-play data-timer="4200" data-next><div class="w26-story__media w26-ph w26-ph--5"></div><i class="w26-scrim"></i><div class="w26-story__body w26-story__body--bottom"><p class="w26-eyebrow" data-reveal="pop">On January 1 at</p><h2 class="w26-h w26-h--date" data-reveal="pop">3:38 PM</h2><p class="w26-body" data-reveal="pop">The first song you played this year.</p></div></section><p class="cap">Type over video, on the scrim</p></div>
 <div class="col"><section class="w26-story w26-story--half" data-theme="lime" data-w26-story data-w26-play data-glows data-grain data-dots="2/4" data-cta="See your playlist"><div class="w26-story__body"><h2 class="w26-h" data-reveal>That’s a wrap</h2><p class="w26-body" data-reveal="fade">Everything is saved for you.</p></div></section><p class="cap">Closing page: key-colour pill, dots</p></div>
 <p class="w26-note"><button class="w26-pill w26-pill--sm" data-w26-replay>Replay</button></p>
@@ -200,11 +200,11 @@ The page itself: a 402 by 874 pt frame on `ground`, one key colour for all its c
 
 ```html
 <section class="w26-story" data-theme="coral" data-w26-story data-w26-play
-         data-art="rings" data-grain data-now="Slow Orbit|Kite Season"
+         data-art="rings" data-grain data-now="From the Start|Laufey"
          data-timer="3000" data-next data-share="Share this story" data-badge="TOP|20">
   <div class="w26-story__body">
     <p class="w26-eyebrow" data-reveal>Your top song</p>
-    <h2 class="w26-h" data-reveal>Slow Orbit</h2>
+    <h2 class="w26-h" data-reveal>From the Start</h2>
     <p class="w26-body" data-reveal="fade">You played it <b>212 times</b>.</p>
   </div>
 </section>
@@ -239,14 +239,14 @@ C["NowPlaying"] = dict(group="Story frame", height=170, width=760, stage="w26-st
 css="body.w26-stage { background: linear-gradient(120deg, var(--ramp-2), var(--ground) 60%); gap: 40px; }",
 body="""
 <div class="col"><div class="w26-nowplaying is-closed" id="a"></div><p class="cap">Nothing playing: the mark</p></div>
-<div class="col"><div class="w26-nowplaying"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>Slow Orbit</b><span> · Kite Season</span></span></span></div><p class="cap">Fits: no motion</p></div>
-<div class="col"><div class="w26-nowplaying" id="c"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>The Long Way Home (Monsoon Version)</b><span> · Asha &amp; the Loop</span></span></span></div><p class="cap">Too long: holds, slides once, stops</p></div>
+<div class="col"><div class="w26-nowplaying"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>From the Start</b><span> · Laufey</span></span></span></div><p class="cap">Fits: no motion</p></div>
+<div class="col"><div class="w26-nowplaying" id="c"><span class="w26-eq"></span><span class="w26-nowplaying__text"><span><b>The Long Way Home (Monsoon Version)</b><span> · The Weeknd</span></span></span></div><p class="cap">Too long: holds, slides once, stops</p></div>
 <p class="w26-note"><button class="w26-pill w26-pill--sm" id="tg">Open / close</button></p>
 """,
 script="""
 document.getElementById('tg').addEventListener('click', function () {
   var a = document.getElementById('a'), c = document.getElementById('c');
-  if (a.classList.contains('is-closed')) a.__w26.open('Midnight Chai', 'Neon Mango'); else a.__w26.close();
+  if (a.classList.contains('is-closed')) a.__w26.open('Not Like Us', 'Kendrick Lamar'); else a.__w26.close();
   c.__w26.close(); setTimeout(function () { c.__w26.open(); }, 500);
 });
 """,
@@ -258,7 +258,7 @@ The centre of the top bar: a plain white disc while nothing plays, a dark pill w
 ```html
 <div class="w26-nowplaying">
   <span class="w26-eq"></span>
-  <span class="w26-nowplaying__text"><span><b>Slow Orbit</b><span> · Kite Season</span></span></span>
+  <span class="w26-nowplaying__text"><span><b>From the Start</b><span> · Laufey</span></span></span>
 </div>
 <div class="w26-nowplaying is-closed"></div>   <!-- the mark -->
 ```

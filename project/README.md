@@ -78,7 +78,7 @@ See **Motion** for every measured timing. The short version:
 ## What you bring
 
 - **Your own mark.** The system shows a plain white 32 pt disc where a logo goes. Replace it with yours.
-- **Your own data and media.** Covers, photos and video are yours to supply. Previews use gradient placeholders and invented names.
+- **Your own data and media.** Covers, photos and video are yours to supply. Previews use gradient placeholders. The artist, song and album names in them are real; every number is invented.
 - **Your own copy.** Sample lines here are placeholders written for this study.
 - **A licence if you change fonts.** The stand-ins are open source. If you swap in another variable grotesque, reset `stretch-display`, `stretch-condensed`, `stretch-hero` and `cap-adjust` to match it.
 

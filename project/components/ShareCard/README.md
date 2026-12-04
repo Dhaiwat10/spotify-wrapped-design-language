@@ -6,7 +6,7 @@ The two summary formats at the end of a sequence: a 9 by 16 poster built for sha
 <div class="w26-sharecard" data-theme="coral">
   <canvas class="w26-sharecard__art" data-w26-field="rings"></canvas><i class="w26-grain"></i>
   <img class="w26-sharecard__photo" src="…" alt="">
-  <div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Kite Season</li>…</ol></div><div>…</div></div>
+  <div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Laufey</li>…</ol></div><div>…</div></div>
   <div class="w26-sharecard__stats"><div><h4>Minutes Listened</h4><p class="w26-sharecard__big">32,481</p></div><div>…</div></div>
 </div>
 

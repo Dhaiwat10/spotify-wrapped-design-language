@@ -14,10 +14,10 @@
 </head>
 <body class="w26-stage">
 <div class="col" style="width:402px"><div class="w26-crate" id="cr"><div class="w26-ph w26-ph--6"></div><div class="w26-ph w26-ph--3"></div><div class="w26-ph w26-ph--5"></div><div class="w26-ph w26-ph--2"></div><div class="w26-ph w26-ph--4"></div></div>
-<div class="w26-songmeta" id="sm" style="margin-top:26px"><p class="w26-eyebrow">Your #1 album</p><h2 class="w26-h" id="ti">Saffron Sky</h2><p class="w26-body w26-body--strong" id="ar">Kite Season</p></div>
+<div class="w26-songmeta" id="sm" style="margin-top:26px"><p class="w26-eyebrow">Your #1 album</p><h2 class="w26-h" id="ti">Bewitched</h2><p class="w26-body w26-body--strong" id="ar">Laufey</p></div>
 <p class="cap">Drag the front sleeve aside · <button class="w26-pill w26-pill--sm" id="nx">Next</button> <button class="w26-pill w26-pill--sm" id="ng">Nudge</button></p></div>
 <script>
-var albums = [['Saffron Sky', 'Kite Season'], ['Night Bus Home', 'Neon Mango'], ['Static Bloom', 'Velvet Static'], ['Marigold Hour', 'Asha & the Loop'], ['Low Tide', 'Low Tide Radio']];
+var albums = [['Bewitched', 'Laufey'], ['GNX', 'Kendrick Lamar'], ['Love Language', 'Ali Sethi'], ['After Hours', 'The Weeknd'], ['Un Verano Sin Ti', 'Bad Bunny']];
 var crate = window.W26 && W26.Crate(document.getElementById('cr'), { meta: document.getElementById('sm'), onChange: function (i) {
   document.getElementById('ti').textContent = albums[i][0]; document.getElementById('ar').textContent = albums[i][1];
   document.querySelector('#sm .w26-eyebrow').textContent = 'Your #' + (i + 1) + ' album';

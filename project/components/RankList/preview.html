@@ -1,4 +1,4 @@
-<!-- @dsCard group="Lists and media" height=640 subtitle="Five ruled rows, one of them playing" -->
+<!-- @dsCard group="Lists and media" height=760 width=900 subtitle="Five ruled rows: one playing, or each with a photo" -->
 <!doctype html>
 <html lang="en" data-theme="lilac">
 <head>
@@ -10,12 +10,17 @@
 .col { display: flex; flex-direction: column; align-items: center; }
 .crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
 .crop > .w26-story { position: absolute; left: 0; }
-</style>
+#rk { display: flex; gap: 64px; align-items: flex-start; justify-content: center; }</style>
 </head>
 <body class="w26-stage w26-stage--center">
+<div id="rk">
 <div data-theme="coral" class="col" style="width:370px"><h2 class="w26-h w26-h--sm" style="color:var(--key);margin-bottom:27px">Your top genres</h2><ol class="w26-ranklist" id="rl"></ol><p class="cap">Tap a row</p></div>
+<div data-theme="coral" class="col" style="width:370px"><h2 class="w26-h w26-h--sm" style="color:var(--key);margin-bottom:27px">Your top artists</h2><ol class="w26-ranklist w26-ranklist--photos" id="rp"></ol><p class="cap">.w26-ranklist--photos</p></div>
+</div>
 <script>
-var names = ['Dream Pop', 'Soft Rock', 'Indie Folk', 'City Pop', 'Lo-fi Beats'], rl = document.getElementById('rl');
+var names = ['Jazz Pop', 'Hip-Hop', 'Pakistani Pop', 'Synth-Pop', 'Reggaeton'], rl = document.getElementById('rl');
+var artists = ['Laufey', 'Kendrick Lamar', 'Ali Sethi', 'The Weeknd', 'Bad Bunny'], tint = [4, 2, 5, 3, 6];
+document.getElementById('rp').innerHTML = artists.map(function (n, i) { return '<li><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-thumb w26-ph w26-ph--' + tint[i] + '"></span><span class="w26-ranklist__t">' + n + '</span></li>'; }).join('');
 if (window.W26) {
   rl.innerHTML = names.map(function (n, i) { return '<li tabindex="0"' + (i ? '' : ' class="is-active"') + '><span class="w26-ranklist__n">' + (i + 1) + '</span><span class="w26-ranklist__t">' + n + '</span>' + W26.icons.play + '<span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span></li>'; }).join('');
   rl.addEventListener('click', function (e) { var li = e.target.closest('li'); if (!li) return; [].forEach.call(rl.children, function (c) { c.classList.toggle('is-active', c === li); }); });

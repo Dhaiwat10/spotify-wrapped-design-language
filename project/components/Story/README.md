@@ -4,11 +4,11 @@ The page itself: a 402 by 874 pt frame on `ground`, one key colour for all its c
 
 ```html
 <section class="w26-story" data-theme="coral" data-w26-story data-w26-play
-         data-art="rings" data-grain data-now="Slow Orbit|Kite Season"
+         data-art="rings" data-grain data-now="From the Start|Laufey"
          data-timer="3000" data-next data-share="Share this story" data-badge="TOP|20">
   <div class="w26-story__body">
     <p class="w26-eyebrow" data-reveal>Your top song</p>
-    <h2 class="w26-h" data-reveal>Slow Orbit</h2>
+    <h2 class="w26-h" data-reveal>From the Start</h2>
     <p class="w26-body" data-reveal="fade">You played it <b>212 times</b>.</p>
   </div>
 </section>

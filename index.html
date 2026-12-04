@@ -43,41 +43,19 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 .rp { position: absolute; inset: 0; display: flex; }
 .rp i { flex: 1; transition: background-color var(--dur-glow) var(--ease-in-out); }
 
-/* every frame */
-.ef { position: absolute; inset: var(--space-5); display: flex; align-items: center; gap: var(--space-6); }
-.ef__dots { position: relative; flex: 1; align-self: stretch; min-width: 0; display: flex; align-items: center; }
-.ef__dots canvas { display: block; }
-.ef__num { flex: none; width: 3.75em; margin: 0; text-align: right; white-space: nowrap; font-family: var(--font-display); font-stretch: var(--stretch-hero); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: clamp(40px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; transition: text-shadow 1300ms var(--ease-out); }
-.ef__num.is-glow { text-shadow: var(--glow-hero); }
-
 /* curves */
-.cv { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); align-content: center; gap: var(--space-5) var(--space-4); }
+.cv { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: var(--space-5) var(--space-4); }
 .crv { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); }
-.crv__plot { position: relative; width: 100%; max-width: 150px; aspect-ratio: 1; margin: 0 auto; border-left: 1px solid var(--track); border-bottom: 1px solid var(--track); box-sizing: border-box; }
+.crv__plot { position: relative; width: 100%; max-width: 120px; aspect-ratio: 1; margin: 0 auto; border-left: 1px solid var(--track); border-bottom: 1px solid var(--track); box-sizing: border-box; }
 .crv__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .crv__ref { fill: none; stroke: var(--card-stroke); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .crv__line { fill: none; stroke: var(--key); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .crv__x, .crv__y, .crv__m { position: absolute; inset: 0; }
 .crv__dot { position: absolute; left: 0; bottom: 0; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; background: var(--key); box-shadow: 0 0 10px var(--key-glow); }
-.crv__track { position: relative; width: 100%; max-width: 150px; height: 10px; margin: 0 auto; }
+.crv__track { position: relative; width: 100%; max-width: 120px; height: 10px; margin: 0 auto; }
 .crv__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--track); }
 .crv__track .crv__dot { bottom: 50%; }
 .crv .cap { text-align: center; }
-
-/* entrance timeline */
-.tl { position: absolute; inset: var(--space-6) var(--space-6) var(--space-5); display: flex; flex-direction: column; }
-.tl__plot { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
-.tl__row { position: relative; height: 10px; }
-.tl__bar { position: absolute; top: 0; height: 10px; border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
-.tl__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--key); transform-origin: 0 50%; transform: scaleX(0); }
-.tl__row--push .tl__fill { background: var(--white-muted); }
-.tl__n { position: absolute; top: 50%; transform: translate(8px, -50%); }
-.tl__n--pre { transform: translate(calc(-100% - 8px), -50%); }
-.tl__axis { position: relative; height: 16px; margin-top: var(--space-3); border-top: 1px solid var(--track); }
-.tl__axis span { position: absolute; top: 4px; transform: translateX(-50%); }
-.tl__axis span:first-child { transform: none; }
-.tl__head { position: absolute; top: -6px; bottom: 0; width: 1px; background: var(--white); pointer-events: none; }
-.tl__head .cap { position: absolute; top: -14px; left: 0; transform: translateX(-50%); color: var(--white); font-variant-numeric: tabular-nums; }
 
 /* field art */
 .fa { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
@@ -86,16 +64,23 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 .fa__frame .w26-story { border-radius: 40px; }
 
 /* type */
-.ty { position: absolute; inset: var(--space-6); display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-4); align-items: center; }
+.ty { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-4); align-items: center; }
 .ty__big { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.ty__aa { font-weight: 900; font-size: clamp(110px, 13vw, 190px); line-height: 0.9; letter-spacing: -0.02em; }
-.ty__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); }
+.ty__aa { font-weight: 900; font-size: clamp(96px, 10.5vw, 150px); line-height: 0.9; letter-spacing: -0.02em; }
+.ty__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); }
 .ty__grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
-.ty__s { font-size: clamp(48px, 5vw, 70px); line-height: 1; }
+.ty__s { font-size: clamp(40px, 4vw, 54px); line-height: 1; }
 .ty__light { font-weight: 450; letter-spacing: 0.05em; }
 .ty__cond { font-family: var(--font-condensed); font-stretch: var(--stretch-condensed); font-weight: 800; }
 .ty__body { font-family: var(--font-body); font-weight: 400; font-stretch: normal; font-size-adjust: none; }
 .ty__num { font-stretch: var(--stretch-hero); font-weight: 900; letter-spacing: -0.02em; }
+
+/* the five artist cards: all in view when there is room, a sideways scroll when there is not */
+.cds { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--gap, 24px); padding: 0 32px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
+.cds::-webkit-scrollbar { display: none; }
+.cds.is-fit { justify-content: center; overflow: hidden; }
+.cd { position: relative; flex: none; width: calc(325px * var(--s, 0.68)); height: calc(455px * var(--s, 0.68)); scroll-snap-align: center; }
+.cd > .w26-cardscene { position: absolute; left: 0; top: 0; width: 325px; height: 455px; transform-origin: 0 0; transform: scale(var(--s, 0.68)); }
 
 /* year chips */
 .yc__streaks { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px); }
@@ -114,13 +99,11 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 .ft a { display: inline-flex; align-items: center; justify-content: center; min-width: 136px; box-sizing: border-box; text-decoration: none; }
 
 @media (max-width: 680px) {
-  .ef { flex-direction: column-reverse; align-items: stretch; gap: var(--space-3); }
-  .ef__num { width: auto; text-align: left; }
   .ty { grid-template-columns: 1fr; align-content: center; }
   .fa { gap: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .th__b, .rp i, .ef__num { transition: none; }
+  .th__b, .rp i { transition: none; }
   .w26-pager > .w26-story { transition: none; }
 }
 </style>
@@ -150,57 +133,31 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
         </section>
         <section class="w26-story" data-bar="none" data-glows data-timer="3000" data-next>
           <i class="w26-grain"></i>
+          <div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top artists</h2>
+            <ol class="w26-ranklist w26-ranklist--photos"><li data-reveal><span class="w26-ranklist__n">1</span><span class="w26-thumb w26-ph w26-ph--4" data-photo="artist-laufey"></span><span class="w26-ranklist__t">Laufey</span></li><li data-reveal><span class="w26-ranklist__n">2</span><span class="w26-thumb w26-ph w26-ph--2" data-photo="artist-kendrick-lamar"></span><span class="w26-ranklist__t">Kendrick Lamar</span></li><li data-reveal><span class="w26-ranklist__n">3</span><span class="w26-thumb w26-ph w26-ph--5" data-photo="artist-ali-sethi"></span><span class="w26-ranklist__t">Ali Sethi</span></li><li data-reveal><span class="w26-ranklist__n">4</span><span class="w26-thumb w26-ph w26-ph--3" data-photo="artist-the-weeknd"></span><span class="w26-ranklist__t">The Weeknd</span></li><li data-reveal><span class="w26-ranklist__n">5</span><span class="w26-thumb w26-ph w26-ph--6" data-photo="artist-bad-bunny"></span><span class="w26-ranklist__t">Bad Bunny</span></li></ol>
+          </div>
+        </section>
+        <section class="w26-story" data-bar="none" data-glows data-timer="3000" data-next>
+          <i class="w26-grain"></i>
           <div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top genres</h2>
             <ol class="w26-ranklist">
-              <li class="is-active" data-reveal><span class="w26-ranklist__n">1</span><span class="w26-ranklist__t">Dream Pop</span><span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span></li>
-              <li data-reveal><span class="w26-ranklist__n">2</span><span class="w26-ranklist__t">Soft Rock</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
-              <li data-reveal><span class="w26-ranklist__n">3</span><span class="w26-ranklist__t">Indie Folk</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
-              <li data-reveal><span class="w26-ranklist__n">4</span><span class="w26-ranklist__t">City Pop</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
-              <li data-reveal><span class="w26-ranklist__n">5</span><span class="w26-ranklist__t">Lo-fi Beats</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li class="is-active" data-reveal><span class="w26-ranklist__n">1</span><span class="w26-ranklist__t">Jazz Pop</span><span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span></li>
+              <li data-reveal><span class="w26-ranklist__n">2</span><span class="w26-ranklist__t">Hip-Hop</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">3</span><span class="w26-ranklist__t">Pakistani Pop</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">4</span><span class="w26-ranklist__t">Synth-Pop</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">5</span><span class="w26-ranklist__t">Reggaeton</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
             </ol>
           </div>
         </section>
         <section class="w26-story" data-bar="none" data-glows data-timer="4100" data-next data-share="Share this story" data-badge="TOP|20">
           <i class="w26-grain"></i>
-          <div class="w26-story__body w26-story__body--top" style="padding-top:150px"><div class="w26-cover w26-ph w26-ph--4" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>Slow Orbit</h2><p class="w26-body w26-body--strong" data-reveal>Kite Season</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>212 times</b>.</p></div></div>
+          <div class="w26-story__body w26-story__body--top" style="padding-top:150px"><div class="w26-cover w26-ph w26-ph--4" data-photo="song-from-the-start" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>From the Start</h2><p class="w26-body w26-body--strong" data-reveal>Laufey</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>214 times</b>.</p></div></div>
         </section>
       </div>
     </div>
   </section>
 
-  <section class="tile" id="t-themes" style="--c:4;--r:2;--c6:3;--r6:2;--c2:2;--r2:2">
-    <div class="th">
-      <button class="th__b" data-t="lilac" style="background:var(--lilac)" aria-pressed="true"><span class="th__hex"></span></button>
-      <button class="th__b" data-t="coral" style="background:var(--coral)" aria-pressed="false"><span class="th__hex"></span></button>
-      <button class="th__b" data-t="lime" style="background:var(--lime)" aria-pressed="false"><span class="th__hex"></span></button>
-    </div>
-  </section>
-
-  <section class="tile" id="t-ramp" style="--c:4;--r:2;--c6:3;--r6:2;--c2:2;--r2:2">
-    <div class="rp" aria-hidden="true">
-      <i style="background:var(--ramp-1)" title="--ramp-1"></i><i style="background:var(--ramp-2)" title="--ramp-2"></i><i style="background:var(--ramp-3)" title="--ramp-3"></i><i style="background:var(--ramp-4)" title="--ramp-4"></i><i style="background:var(--ramp-5)" title="--ramp-5"></i><i style="background:var(--ramp-6)" title="--ramp-6"></i><i style="background:var(--ramp-7)" title="--ramp-7"></i><i style="background:var(--ramp-8)" title="--ramp-8"></i>
-    </div>
-  </section>
-
-  <section class="tile" id="t-frames" style="--c:8;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
-    <div class="ef">
-      <div class="ef__dots"><canvas aria-hidden="true"></canvas></div>
-      <p class="ef__num" aria-label="13,987">0</p>
-    </div>
-  </section>
-
-  <section class="tile" id="t-curves" style="--c:7;--r:3;--c6:6;--r6:3;--c2:2;--r2:5">
-    <div class="cv"></div>
-  </section>
-
-  <section class="tile" id="t-timeline" style="--c:5;--r:3;--c6:6;--r6:3;--c2:2;--r2:4">
-    <div class="tl">
-      <div class="tl__plot"></div>
-      <div class="tl__axis"></div>
-    </div>
-  </section>
-
-  <section class="tile" id="t-fields" style="--c:6;--r:4;--c6:6;--r6:4;--c2:2;--r2:3">
+  <section class="tile" id="t-fields" style="--c:8;--r:5;--c6:6;--r6:4;--c2:2;--r2:3">
     <div class="fa">
       <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="rings" aria-hidden="true"></canvas><i class="w26-grain"></i></div></div><span class="cap">rings</span></div>
       <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="blobs" aria-hidden="true"></canvas><i class="w26-grain"></i></div></div><span class="cap">blobs</span></div>
@@ -209,36 +166,9 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     </div>
   </section>
 
-  <section class="tile" id="t-type" style="--c:6;--r:4;--c6:6;--r6:4;--c2:2;--r2:5">
-    <div class="ty">
-      <div class="ty__big"><span class="ty__aa disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">125% · 900</span></div>
-      <div class="ty__grid">
-        <div><span class="ty__s ty__light disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">450</span></div>
-        <div><span class="ty__s ty__cond disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">62%</span></div>
-        <div><span class="ty__s ty__body" data-reveal>Aa</span><span class="cap" data-reveal="fade">Figtree</span></div>
-        <div><span class="ty__s ty__num disp" data-reveal>64</span><span class="cap" data-reveal="fade">90%</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tile" id="t-card" style="--c:4;--r:5;--c6:3;--r6:5;--c2:2;--r2:6">
+  <section class="tile" id="t-cards" style="--c:12;--r:4;--c6:6;--r6:4;--c2:2;--r2:4">
     <div class="w26-glows"></div>
-    <div class="fit w26-cardscene">
-      <i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i><i class="w26-sparkle" style="right:-14px;top:84px;z-index:60;transform:scale(0.45)"></i>
-      <div class="w26-card" role="button" tabindex="0" aria-label="Flip card">
-        <div class="w26-card__face">
-          <div class="w26-card__photo"><span class="w26-ph w26-ph--4"></span></div>
-          <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
-          <h3 class="w26-card__name">Kite Season</h3><i class="w26-card__rule"></i>
-          <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>20,736</dd></div><div><dt>Top fan</dt><dd>0.5<small>%</small></dd></div></dl><i class="w26-card__glitter"></i>
-        </div>
-        <div class="w26-card__face w26-card__face--back">
-          <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
-          <h3 class="w26-card__name">Kite<br>Season</h3><i class="w26-card__rule"></i>
-          <dl class="w26-card__stats"><div><dt>First played</dt><dd>Jan 3</dd></div><div><dt>Songs played</dt><dd>148</dd></div><div><dt>Longest streak</dt><dd>41 days<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>July</dd></div></dl>
-        </div>
-      </div>
-    </div>
+    <div class="cds" aria-label="Top artist cards"></div>
   </section>
 
   <section class="tile" id="t-pack" style="--c:4;--r:5;--c6:3;--r6:5;--c2:2;--r2:6">
@@ -248,19 +178,49 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
   <section class="tile" id="t-years" data-theme="lilac" data-theme-target style="--c:4;--r:5;--c6:6;--r6:4;--c2:2;--r2:6">
     <canvas class="yc__streaks" aria-hidden="true"></canvas>
     <i class="w26-edgeglow"></i>
-    <div class="yc__body"><p class="w26-hero w26-hero--year yc__year">2019</p><div class="yc__cover w26-ph w26-ph--4"></div><p class="w26-h w26-h--sm yc__song">Slow Orbit</p></div>
+    <div class="yc__body"><p class="w26-hero w26-hero--year yc__year">2019</p><div class="yc__cover w26-ph w26-ph--4" data-photo="song-blinding-lights"></div><p class="w26-h w26-h--sm yc__song">Blinding Lights</p></div>
     <div class="w26-chips"><div class="w26-chips__row"><button class="w26-chip">2016</button><button class="w26-chip">2017</button><button class="w26-chip">2018</button><button class="w26-chip">2019</button><button class="w26-chip">2020</button><button class="w26-chip">2021</button><button class="w26-chip">2022</button><button class="w26-chip">2023</button><button class="w26-chip">2024</button><button class="w26-chip">2025</button></div></div>
   </section>
 
-  <section class="tile" id="t-chrome" style="--c:5;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
+  <section class="tile" id="t-collage" style="--c:4;--r:3;--c6:3;--r6:3;--c2:2;--r2:4">
+    <div class="fit w26-collage w26-collage--tilt"><div class="w26-ph w26-ph--4" data-photo="song-dtmf" data-reveal="tile"></div><div class="w26-ph w26-ph--2" data-photo="song-not-like-us" data-reveal="tile"></div><div class="w26-ph w26-ph--5" data-photo="song-starboy" data-reveal="tile"></div><div class="w26-ph w26-ph--3" data-photo="song-humble" data-reveal="tile"></div><div class="w26-ph w26-ph--6" data-photo="song-pasoori" data-reveal="tile"></div></div>
+  </section>
+
+  <section class="tile" id="t-themes" style="--c:4;--r:2;--c6:3;--r6:3;--c2:2;--r2:2">
+    <div class="th">
+      <button class="th__b" data-t="lilac" style="background:var(--lilac)" aria-pressed="true"><span class="th__hex"></span></button>
+      <button class="th__b" data-t="coral" style="background:var(--coral)" aria-pressed="false"><span class="th__hex"></span></button>
+      <button class="th__b" data-t="lime" style="background:var(--lime)" aria-pressed="false"><span class="th__hex"></span></button>
+    </div>
+  </section>
+
+  <section class="tile" id="t-chrome" style="--c:6;--r:2;--c6:6;--r6:3;--c2:2;--r2:3">
     <div class="fit chrome">
       <div class="w26-timer"><span class="w26-timer__fill"></span></div>
       <div class="w26-controls"><div class="w26-next"><span class="w26-next__label">Next</span><button class="w26-iconbtn" aria-label="Next"></button></div><button class="w26-pill">Share this story</button><button class="w26-badge">TOP<b>20</b></button></div>
     </div>
   </section>
 
-  <section class="tile" id="t-collage" style="--c:4;--r:3;--c6:3;--r6:4;--c2:2;--r2:4">
-    <div class="fit w26-collage w26-collage--tilt"><div class="w26-ph w26-ph--4" data-reveal="tile"></div><div class="w26-ph w26-ph--2" data-reveal="tile"></div><div class="w26-ph w26-ph--5" data-reveal="tile"></div><div class="w26-ph w26-ph--3" data-reveal="tile"></div><div class="w26-ph w26-ph--6" data-reveal="tile"></div></div>
+  <section class="tile" id="t-ramp" style="--c:6;--r:2;--c6:3;--r6:3;--c2:2;--r2:2">
+    <div class="rp" aria-hidden="true">
+      <i style="background:var(--ramp-1)" title="--ramp-1"></i><i style="background:var(--ramp-2)" title="--ramp-2"></i><i style="background:var(--ramp-3)" title="--ramp-3"></i><i style="background:var(--ramp-4)" title="--ramp-4"></i><i style="background:var(--ramp-5)" title="--ramp-5"></i><i style="background:var(--ramp-6)" title="--ramp-6"></i><i style="background:var(--ramp-7)" title="--ramp-7"></i><i style="background:var(--ramp-8)" title="--ramp-8"></i>
+    </div>
+  </section>
+
+  <section class="tile" id="t-type" style="--c:5;--r:3;--c6:6;--r6:4;--c2:2;--r2:5">
+    <div class="ty">
+      <div class="ty__big"><span class="ty__aa disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">125% · 900</span></div>
+      <div class="ty__grid">
+        <div><span class="ty__s ty__light disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">450</span></div>
+        <div><span class="ty__s ty__cond disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">62%</span></div>
+        <div><span class="ty__s ty__body" data-reveal>Aa</span><span class="cap" data-reveal="fade">Figtree</span></div>
+        <div><span class="ty__s ty__num disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">90%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-curves" style="--c:4;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
+    <div class="cv"></div>
   </section>
 
   <section class="tile" id="t-foot" style="--c:3;--r:3;--c6:6;--r6:2;--c2:2;--r2:2">
@@ -333,6 +293,18 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     new ResizeObserver(size).observe(box); size();
   }
 
+  /* photos: video/photos/manifest.json maps a slot ("artist-laufey", "song-pasoori") to its file and crop; a slot without one keeps its gradient */
+  var PHOTOS = {};
+  function slug(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function setPhoto(el, slot) {
+    var p = PHOTOS[slot];
+    el.classList.toggle('w26-ph', !p);
+    el.style.backgroundImage = p ? 'url(video/photos/' + p.file + '?v=' + p.v + ')' : '';
+    el.style.backgroundPosition = p ? p.x + '% ' + p.y + '%' : '';
+    el.style.backgroundSize = !p ? '' : !p.w || !p.h ? 'cover' : p.w >= p.h ? 'auto ' + (p.z || 1) * 100 + '%' : (p.z || 1) * 100 + '% auto';
+  }
+  function photos() { $$('[data-photo]').forEach(function (el) { setPhoto(el, el.getAttribute('data-photo')); }); }
+
   function title() {
     var t = $('#t-title');
     art($('canvas', t), { kind: 'arcs' });
@@ -349,11 +321,11 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
       W26.Story(p);
     });
     var bar = W26.TopBar(); pagerEl.appendChild(bar.el);
-    var NOW = [null, null, ['Midnight Chai', 'Neon Mango'], ['Slow Orbit', 'Kite Season']];
+    var NOW = [null, null, ['Not Like Us', 'Kendrick Lamar'], ['Pasoori', 'Ali Sethi'], ['From the Start', 'Laufey']];
     var pager = W26.Pager(pagerEl, { onChange: function (i) { if (NOW[i]) bar.nowPlaying.open(NOW[i][0], NOW[i][1]); else bar.nowPlaying.close(); } });
     fit(fitEl, 402, 874, 16);
 
-    var DWELL = [3900, 5400, 5200, 6800], last = pages.length - 1, auto = 0, lock = 0, visible = false, shown = false, born = performance.now();
+    var DWELL = [3900, 5400, 5200, 5200, 6800], last = pages.length - 1, auto = 0, lock = 0, visible = false, shown = false, born = performance.now();
     function wrap() {
       pages.forEach(function (p, j) { if (j !== last) p.style.transition = 'none'; });
       pages[0].classList.remove('is-above'); pages[0].classList.add('is-below');
@@ -409,43 +381,9 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     sync();
   }
 
-  function frames() {
-    var tile = $('#t-frames'), box = $('.ef__dots', tile), cv = $('canvas', box), num = $('.ef__num', tile), ctx = cv.getContext('2d');
-    var COLS = 187, ROWS = 75, N = 13987, SWEEP = 5600, HOLD = 1800;
-    var cs = 1, d = 1, g = 0, lit = 0, key = '', off = '', acc = 0, shown = -1;
-    function dot(i) { var c = (i / ROWS) | 0, r = i - c * ROWS; ctx.fillRect(c * cs + g, r * cs + g, d, d); }
-    function paint() {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.fillStyle = off; for (var i = lit; i < N; i++) dot(i);
-      ctx.fillStyle = key; for (i = 0; i < lit; i++) dot(i);
-    }
-    function colours() { key = tok('--key', tile); off = tok('--track', tile); }
-    function size() {
-      var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
-      var cell = Math.min(w / COLS, h / ROWS), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.style.width = (cell * COLS) + 'px'; cv.style.height = (cell * ROWS) + 'px';
-      cv.width = Math.round(cell * COLS * dpr); cv.height = Math.round(cell * ROWS * dpr);
-      cs = cv.width / COLS; d = Math.max(1, cs * 0.62); g = (cs - d) / 2;
-      paint();
-    }
-    function set(n) {
-      if (n < lit) { lit = n; paint(); }
-      else if (n > lit) { ctx.fillStyle = key; for (var i = lit; i < n; i++) dot(i); lit = n; }
-      if (n !== shown) { num.textContent = n.toLocaleString('en-US'); shown = n; num.classList.toggle('is-glow', n === N); }
-    }
-    colours(); new ResizeObserver(size).observe(box); size();
-    if (RM) { set(N); onVisible(tile, function (v) { if (v && tok('--key', tile) !== key) { colours(); paint(); } }); return; }
-    rafLoop(tile, function (dt) {
-      acc += dt;
-      if (tok('--key', tile) !== key) { colours(); paint(); }
-      var t = acc % (SWEEP + HOLD);
-      set(Math.min(N, Math.floor(t / SWEEP * N)));
-    });
-  }
-
   function curves() {
     var host = $('#t-curves .cv');
-    var SPEC = [['--ease-out', '--dur-enter'], ['--ease-push', '--dur-push'], ['--ease-in-out', '--dur-zoom'], ['--ease-count', '--dur-count'], ['--ease-flip', '--dur-flip']];
+    var SPEC = [['--ease-out', '--dur-enter'], ['--ease-push', '--dur-push'], ['--ease-flip', '--dur-flip']];   // three of the measured curves; the rest are in motion.md
     var items = SPEC.map(function (s) {
       var e = tok(s[0]), p = (e.match(/-?[\d.]+/g) || [0, 0, 1, 1]).map(Number), dur = parseFloat(tok(s[1]));
       return { name: s[0], ease: e, p: p, dur: dur };
@@ -469,34 +407,6 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     onVisible($('#t-curves'), function (v) { anims.forEach(function (x) { if (v) x.a.play(); else x.a.pause(); }); });
   }
 
-  function timeline() {
-    var tile = $('#t-timeline'), plot = $('.tl__plot', tile), axis = $('.tl__axis', tile), T = 1800, HOLD = 1100;
-    var E = W26.ease, lin = function (x) { return x; };
-    var ROWS = [
-      { s: 0, d: 380, e: E.push, n: '380', cls: 'tl__row--push' },
-      { s: 200, d: 650, e: E.out, n: '650' },
-      { s: 300, d: 650, e: E.out, n: '+100' },
-      { s: 400, d: 650, e: E.out, n: '+200' },
-      { s: 1000, d: 770, e: lin, n: '+800 · 770', pre: true }
-    ];
-    ROWS.forEach(function (r) {
-      var row = document.createElement('div'); row.className = 'tl__row' + (r.cls ? ' ' + r.cls : '');
-      var at = r.pre ? r.s / T * 100 : (r.s + r.d) / T * 100;
-      row.innerHTML = '<div class="tl__bar" style="left:' + (r.s / T * 100) + '%;width:' + (r.d / T * 100) + '%"><i class="tl__fill"></i></div><span class="cap tl__n' + (r.pre ? ' tl__n--pre' : '') + '" style="left:' + at + '%">' + r.n + '</span>';
-      plot.appendChild(row); r.fill = $('.tl__fill', row);
-    });
-    [0, 500, 1000, 1500].forEach(function (ms) { var s = document.createElement('span'); s.className = 'cap'; s.style.left = (ms / T * 100) + '%'; s.textContent = ms; axis.appendChild(s); });
-    var head = document.createElement('i'); head.className = 'tl__head'; head.innerHTML = '<span class="cap">0</span>'; plot.appendChild(head);
-    var readout = $('.cap', head), acc = 0;
-    function draw(t) {
-      head.style.left = (t / T * 100) + '%'; readout.textContent = Math.round(t);
-      ROWS.forEach(function (r) { r.fill.style.transform = 'scaleX(' + r.e(clamp((t - r.s) / r.d, 0, 1)).toFixed(4) + ')'; });
-    }
-    if (RM) { draw(T); return; }
-    draw(0);
-    rafLoop(tile, function (dt) { acc = (acc + dt) % (T + HOLD); draw(Math.min(acc, T)); });
-  }
-
   function fields() {
     $$('#t-fields .w26-story').forEach(function (st) {
       fit(st, 402, 874, 0);
@@ -510,13 +420,36 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     onVisible(tile, function (v) { if (v && !done) { done = true; W26.Reveal(tile); } });
   }
 
-  function card() {
-    var tile = $('#t-card'), scene = $('.w26-cardscene', tile), c = $('.w26-card', tile);
-    fit(scene, 325, 455, 34);
-    function flip() { c.classList.toggle('is-flipped'); }
-    c.addEventListener('click', flip);
-    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-    if (!RM) looper(tile, function (later) { later(function f() { flip(); later(f, 4200); }, 2600); });
+  function cards() {
+    var tile = $('#t-cards'), host = $('.cds', tile);
+    var ARTISTS = ['Laufey', 'Kendrick Lamar', 'Ali Sethi', 'The Weeknd', 'Bad Bunny'];
+    var STATS = [['20,736', '0.5', 'Jan 3', '148', '41 days', 'July'], ['14,102', '2', 'Feb 11', '96', '23 days', 'May'], ['9,480', '1', 'Mar 2', '61', '17 days', 'August'], ['8,215', '4', 'Jan 19', '74', '12 days', 'March'], ['6,930', '6', 'Apr 7', '52', '9 days', 'October']];   // invented numbers
+    var SPARK = ['<i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i>', '<i class="w26-sparkle" style="right:-14px;top:84px;z-index:60;transform:scale(0.45)"></i>'];
+    host.innerHTML = ARTISTS.map(function (nm, k) {
+      var st = STATS[k], fs = nm.length > 11 ? ' style="font-size:' + Math.floor(60 * 11.4 / nm.length) + 'px"' : '';
+      var spine = '<div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. ' + (k + 1) + '</span></div>';
+      return '<div class="cd"><div class="w26-cardscene">' + SPARK[k % 2] + '<div class="w26-card" role="button" tabindex="0" aria-label="Flip the ' + nm + ' card">' +
+        '<div class="w26-card__face"><div class="w26-card__photo"><span class="w26-ph w26-ph--' + [4, 2, 5, 3, 6][k] + '" data-photo="artist-' + slug(nm) + '"></span></div>' + spine + '<h3 class="w26-card__name"' + fs + '>' + nm + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>Minutes</dt><dd>' + st[0] + '</dd></div><div><dt>Top fan</dt><dd>' + st[1] + '<small>%</small></dd></div></dl><i class="w26-card__glitter"></i></div>' +
+        '<div class="w26-card__face w26-card__face--back">' + spine + '<h3 class="w26-card__name">' + nm.replace(' ', '<br>') + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>First played</dt><dd>' + st[2] + '</dd></div><div><dt>Songs played</dt><dd>' + st[3] + '</dd></div><div><dt>Longest streak</dt><dd>' + st[4] + '</dd></div><div><dt>Peak month</dt><dd>' + st[5] + '</dd></div></dl></div>' +
+        '</div></div></div>';
+    }).join('');
+    var all = $$('.w26-card', host);
+    all.forEach(function (c) {
+      function flip() { c.classList.toggle('is-flipped'); }
+      c.addEventListener('click', flip);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+    /* all five side by side when they fit at a readable size; otherwise full height and a sideways scroll */
+    function size() {
+      var W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
+      var byH = (H - 60) / 455, gap = W > 900 ? 24 : 16, byW = (W - 64 - 4 * gap) / (5 * 325), fits = byW >= 0.5;
+      host.style.setProperty('--s', Math.max(0.3, fits ? Math.min(byW, byH) : Math.min(byH, 0.72)).toFixed(4));
+      host.style.setProperty('--gap', gap + 'px');
+      host.classList.toggle('is-fit', fits);
+    }
+    new ResizeObserver(size).observe(host); size();
+    /* a flip runs down the row, one card after another */
+    if (!RM) looper(tile, function (later) { later(function f() { all.forEach(function (c, k) { later(function () { c.classList.toggle('is-flipped'); }, k * 170); }); later(f, 4600); }, 2400); });
   }
 
   function pack() {
@@ -535,11 +468,11 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
   function years() {
     var tile = $('#t-years'), chips = $('.w26-chips', tile), cv = $('.yc__streaks', tile);
     var yr = $('.yc__year', tile), sg = $('.yc__song', tile), cover = $('.yc__cover', tile), box = [yr, cover, sg];
-    var SONGS = ['Paper Rooftops', 'Second Monsoon', 'Glass Harbor', 'Slow Orbit', 'Midnight Chai'];
+    var SONGS = ['Starboy', 'HUMBLE.', 'All the Stars', 'Blinding Lights', 'Dákiti', 'Yonaguni', 'Pasoori', 'From the Start', 'Not Like Us', 'DtMF'];   // one per year chip, 2016 to 2025
     var streaks = pausable(cv, function () { return W26.Streaks(cv, {}); });
     var n = $$('.w26-chip', chips).length;
     var yc = W26.YearChips(chips, { start: 3, themeTarget: tile, onChange: function (i, chip, instant) {
-      function fill() { yr.textContent = chip.textContent; sg.textContent = SONGS[i % SONGS.length]; cover.className = 'yc__cover w26-ph w26-ph--' + (i % 6 + 1); }
+      function fill() { var song = SONGS[i % SONGS.length]; yr.textContent = chip.textContent; sg.textContent = song; cover.className = 'yc__cover w26-ph w26-ph--' + (i % 6 + 1); setPhoto(cover, 'song-' + slug(song)); }
       if (instant || RM) { fill(); return; }
       box.forEach(function (e) { e.style.transition = 'opacity 83ms linear'; e.style.opacity = 0; });
       var s = streaks.get(); if (s) { s.warp(true); setTimeout(function () { var s2 = streaks.get(); if (s2) s2.warp(false); }, 470); }
@@ -561,7 +494,7 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     $('.w26-next .w26-iconbtn', strip).innerHTML = W26.icons.down;
     fit(strip, 402, 210, 10);
     var timerEl = $('.w26-timer', strip), controls = $('.w26-controls', strip), badge = $('.w26-badge', strip), tm = null, k = 0;
-    var SONGS = [['Slow Orbit', 'Kite Season'], ['Midnight Chai', 'Neon Mango'], ['Glass Harbor', 'Velvet Static'], ['Second Monsoon', 'Asha & the Loop'], ['Paper Rooftops', 'Low Tide Radio']];
+    var SONGS = [['From the Start', 'Laufey'], ['Not Like Us', 'Kendrick Lamar'], ['Pasoori', 'Ali Sethi'], ['Blinding Lights', 'The Weeknd'], ['DtMF', 'Bad Bunny']];
     if (RM) { bar.nowPlaying.open(SONGS[0][0], SONGS[0][1]); W26.Timer(timerEl, { duration: 1, onDone: function () { controls.classList.add('is-in'); badge.classList.add('is-on'); } }); return; }
     function halt() { if (tm) tm.stop(); tm = null; controls.classList.remove('is-in'); badge.classList.remove('is-on'); timerEl.classList.remove('is-done'); bar.nowPlaying.close(); }
     function cycle(later) {
@@ -602,12 +535,13 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 
   function init() {
     if (!window.W26) return;
-    [title, phone, themes, frames, curves, timeline, fields, type, card, pack, years, chrome, collage].forEach(function (fn) {
+    [title, phone, themes, curves, fields, type, cards, pack, years, chrome, collage, photos].forEach(function (fn) {
       try { fn(); } catch (err) { if (window.console) console.error(err); }
     });
   }
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  ready.then(init, init);
+  var manifest = fetch('video/photos/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { PHOTOS = m || {}; }, function () {});
+  Promise.all([ready, manifest]).then(init, init);
 })();
 </script>
 </body>

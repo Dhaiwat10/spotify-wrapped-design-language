@@ -6,7 +6,7 @@ A ranked list of five names in the large display face, separated by hairlines; o
 <ol class="w26-ranklist">
   <li class="is-active">
     <span class="w26-ranklist__n">1</span>
-    <span class="w26-ranklist__t">Dream Pop</span>
+    <span class="w26-ranklist__t">Jazz Pop</span>
     <svg class="w26-ranklist__icon" viewBox="0 0 15 17.3"><path d="M0 0l15 8.65L0 17.3z"/></svg>
     <span class="w26-eq w26-eq--row"></span>
     <span class="w26-ranklist__hint">Tap to change tracks</span>
@@ -14,6 +14,23 @@ A ranked list of five names in the large display face, separated by hairlines; o
   <li>…</li>
 </ol>
 ```
+
+## Photo rows
+
+Add `w26-ranklist--photos` for a list of people, such as top artists: each row carries a round picture between the rank and the name, and no row is active.
+
+```html
+<ol class="w26-ranklist w26-ranklist--photos">
+  <li>
+    <span class="w26-ranklist__n">1</span>
+    <span class="w26-thumb" style="background-image:url(…)"></span>
+    <span class="w26-ranklist__t">Laufey</span>
+  </li>
+  <li>…</li>
+</ol>
+```
+
+Rows are 106 tall, pictures 88 across and fully round, names 22 pt so a fourteen-letter name fits. This variant was composed for the showcase film from the list and the thumb; it was not measured from the recording.
 
 ## Measured
 

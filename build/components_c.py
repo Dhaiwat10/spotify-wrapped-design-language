@@ -4,7 +4,7 @@ REPLAY = '<p class="w26-note"><button class="w26-pill w26-pill--sm" data-w26-rep
 
 C["SongCard"] = dict(group="Lists and media", height=600, subtitle="One song: cover, title, artist, a line of data",
 body="""
-<div class="col"><section class="w26-story w26-story--half" data-w26-story data-w26-play data-glows data-grain data-now="Slow Orbit|Kite Season" data-timer="4100" data-next data-share="Share this story"><div class="w26-story__body w26-story__body--top" style="padding-top:190px"><div class="w26-cover w26-ph w26-ph--4" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>Slow Orbit</h2><p class="w26-body w26-body--strong" data-reveal>Kite Season</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>212 times</b>, mostly<br>on <b>Sunday evenings</b>.</p></div></div></section></div>
+<div class="col"><section class="w26-story w26-story--half" data-w26-story data-w26-play data-glows data-grain data-now="From the Start|Laufey" data-timer="4100" data-next data-share="Share this story"><div class="w26-story__body w26-story__body--top" style="padding-top:190px"><div class="w26-cover w26-ph w26-ph--4" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>From the Start</h2><p class="w26-body w26-body--strong" data-reveal>Laufey</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>212 times</b>, mostly<br>on <b>Sunday evenings</b>.</p></div></div></section></div>
 """ + REPLAY,
 readme="""
 The page for a single song or album: a large square cover, then a label, the title, the artist and one sentence of data, stacked and centred.
@@ -12,11 +12,11 @@ The page for a single song or album: a large square cover, then a label, the tit
 ## Markup
 
 ```html
-<img class="w26-cover" src="…" alt="Slow Orbit by Kite Season">
+<img class="w26-cover" src="…" alt="From the Start by Laufey">
 <div class="w26-songmeta">
   <p class="w26-eyebrow">Your top song</p>
-  <h2 class="w26-h">Slow Orbit</h2>
-  <p class="w26-body w26-body--strong">Kite Season</p>
+  <h2 class="w26-h">From the Start</h2>
+  <p class="w26-body w26-body--strong">Laufey</p>
   <p class="w26-body">You played it <b>212 times</b>.</p>
 </div>
 ```
@@ -40,8 +40,8 @@ The page for a single song or album: a large square cover, then a label, the tit
 C["SongChip"] = dict(group="Lists and media", height=200, width=760, stage="w26-stage--center", subtitle="A track hotspot pinned inside a scene",
 css="body.w26-stage { background: linear-gradient(160deg, #3b2a22, #1b1414 70%); gap: 28px; }",
 body="""
-<div class="col" data-theme="coral"><div class="w26-songchip"><span class="w26-thumb w26-ph w26-ph--2"></span><span><b>Glass Harbor</b><span>Velvet Static</span></span></div><p class="cap">At rest</p></div>
-<div class="col" data-theme="coral"><div class="w26-songchip is-active" id="sc"><span class="w26-thumb w26-ph w26-ph--5"></span><span><b>Midnight Chai</b><span>Neon Mango</span></span></div><p class="cap">Nearest the centre: lifted and lit</p></div>
+<div class="col" data-theme="coral"><div class="w26-songchip"><span class="w26-thumb w26-ph w26-ph--2"></span><span><b>Pasoori</b><span>Ali Sethi</span></span></div><p class="cap">At rest</p></div>
+<div class="col" data-theme="coral"><div class="w26-songchip is-active" id="sc"><span class="w26-thumb w26-ph w26-ph--5"></span><span><b>Not Like Us</b><span>Kendrick Lamar</span></span></div><p class="cap">Nearest the centre: lifted and lit</p></div>
 """,
 script="""
 document.getElementById('sc').addEventListener('click', function () { this.classList.toggle('is-active'); });
@@ -54,7 +54,7 @@ A small card naming one track, pinned to a spot in a photographic scene; the chi
 ```html
 <div class="w26-songchip is-active">
   <img class="w26-thumb" src="…" alt="">
-  <span><b>Midnight Chai</b><span>Neon Mango</span></span>
+  <span><b>Not Like Us</b><span>Kendrick Lamar</span></span>
 </div>
 ```
 
@@ -157,11 +157,11 @@ Five covers thrown together above a top-five list: either five equal squares ove
 C["Crate"] = dict(group="Lists and media", height=520, subtitle="Flick through record sleeves",
 body="""
 <div class="col" style="width:402px"><div class="w26-crate" id="cr"><div class="w26-ph w26-ph--6"></div><div class="w26-ph w26-ph--3"></div><div class="w26-ph w26-ph--5"></div><div class="w26-ph w26-ph--2"></div><div class="w26-ph w26-ph--4"></div></div>
-<div class="w26-songmeta" id="sm" style="margin-top:26px"><p class="w26-eyebrow">Your #1 album</p><h2 class="w26-h" id="ti">Saffron Sky</h2><p class="w26-body w26-body--strong" id="ar">Kite Season</p></div>
+<div class="w26-songmeta" id="sm" style="margin-top:26px"><p class="w26-eyebrow">Your #1 album</p><h2 class="w26-h" id="ti">Bewitched</h2><p class="w26-body w26-body--strong" id="ar">Laufey</p></div>
 <p class="cap">Drag the front sleeve aside · <button class="w26-pill w26-pill--sm" id="nx">Next</button> <button class="w26-pill w26-pill--sm" id="ng">Nudge</button></p></div>
 """,
 script="""
-var albums = [['Saffron Sky', 'Kite Season'], ['Night Bus Home', 'Neon Mango'], ['Static Bloom', 'Velvet Static'], ['Marigold Hour', 'Asha & the Loop'], ['Low Tide', 'Low Tide Radio']];
+var albums = [['Bewitched', 'Laufey'], ['GNX', 'Kendrick Lamar'], ['Love Language', 'Ali Sethi'], ['After Hours', 'The Weeknd'], ['Un Verano Sin Ti', 'Bad Bunny']];
 var crate = window.W26 && W26.Crate(document.getElementById('cr'), { meta: document.getElementById('sm'), onChange: function (i) {
   document.getElementById('ti').textContent = albums[i][0]; document.getElementById('ar').textContent = albums[i][1];
   document.querySelector('#sm .w26-eyebrow').textContent = 'Your #' + (i + 1) + ' album';
@@ -213,7 +213,7 @@ A circular portrait wrapped in a soft ring that runs through five colours from t
 ## Markup
 
 ```html
-<div class="w26-avatar"><img src="…" alt="Kite Season"></div>
+<div class="w26-avatar"><img src="…" alt="Laufey"></div>
 <div class="w26-avatar" style="--size: 64px">…</div>
 ```
 
@@ -233,7 +233,7 @@ A circular portrait wrapped in a soft ring that runs through five colours from t
 FRONT = """<div class="w26-card__face">
   <div class="w26-card__photo"><span class="w26-ph w26-ph--%(ph)s"></span></div>
   <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. %(rank)s</span></div>
-  <h3 class="w26-card__name">%(name)s</h3><i class="w26-card__rule"></i>
+  <h3 class="w26-card__name"%(fs)s>%(name)s</h3><i class="w26-card__rule"></i>
   <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>%(mins)s</dd></div><div><dt>Top fan</dt><dd>%(fan)s<small>%%</small></dd></div></dl>%(glitter)s
 </div>
 <div class="w26-card__face w26-card__face--back">
@@ -242,9 +242,9 @@ FRONT = """<div class="w26-card__face">
   <dl class="w26-card__stats"><div><dt>First played</dt><dd>%(first)s</dd></div><div><dt>Songs played</dt><dd>%(songs)s</dd></div><div><dt>Longest streak</dt><dd>%(streak)s<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>%(month)s</dd></div></dl>
 </div>"""
 cards = [
- dict(ph=4, rank=1, name="Kite Season", name2="Kite<br>Season", mins="20,736", fan="0.5", first="Jan 3", songs="148", streak="41 days", month="July", glitter='<i class="w26-card__glitter"></i>'),
- dict(ph=2, rank=2, name="Neon Mango", name2="Neon<br>Mango", mins="12,410", fan="2", first="Feb 14", songs="96", streak="19 days", month="March", glitter=""),
- dict(ph=5, rank=3, name="Velvet Static", name2="Velvet<br>Static", mins="9,082", fan="4", first="Jan 1", songs="71", streak="12 days", month="October", glitter=""),
+ dict(ph=4, rank=1, name="Laufey", name2="Laufey", fs="", mins="20,736", fan="0.5", first="Jan 3", songs="148", streak="41 days", month="July", glitter='<i class="w26-card__glitter"></i>'),
+ dict(ph=2, rank=2, name="Kendrick Lamar", name2="Kendrick<br>Lamar", fs=' style="font-size:48px"', mins="14,102", fan="2", first="Feb 11", songs="96", streak="23 days", month="May", glitter=""),   # a long name steps down so it stays on one line
+ dict(ph=5, rank=3, name="Ali Sethi", name2="Ali<br>Sethi", fs="", mins="9,480", fan="1", first="Mar 2", songs="61", streak="17 days", month="August", glitter=""),
 ]
 C["TradingCard"] = dict(group="Cards", height=640, width=900, subtitle="An arched card with a spine; tap to flip, swipe to deal",
 css=".zone { display: flex; flex-direction: column; align-items: center; }",
@@ -274,7 +274,7 @@ A collectable card for a top artist: a portrait in a chrome ring, a huge condens
         <span class="w26-card__role">TOP ARTIST</span>
         <span class="w26-card__score">NO. 1</span>
       </div>
-      <h3 class="w26-card__name">Kite Season</h3><i class="w26-card__rule"></i>
+      <h3 class="w26-card__name">Laufey</h3><i class="w26-card__rule"></i>
       <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>20,736</dd></div>…</dl>
       <i class="w26-card__glitter"></i>
     </div>
@@ -372,12 +372,12 @@ C["ShareCard"] = dict(group="Cards", height=640, width=900, subtitle="The summar
 css=".w26-listcard .w26-h { margin: 0 0 14px; color: var(--key); } .w26-sharecard__art { position: absolute; }",
 body="""
 <div class="col" data-theme="coral"><div class="w26-sharecard"><canvas class="w26-sharecard__art" data-w26-field="rings"></canvas><i class="w26-grain"></i><span class="w26-sharecard__photo w26-ph w26-ph--4"></span>
-<div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Kite Season</li><li>2 Neon Mango</li><li>3 Velvet Static</li><li>4 Asha &amp; the Loop</li><li>5 Low Tide Radio</li></ol></div><div><h4>Top Songs</h4><ol><li>1 Slow Orbit</li><li>2 Midnight Chai</li><li>3 Glass Harbor</li><li>4 Second Monsoon</li><li>5 Paper Rooftops</li></ol></div></div>
-<div class="w26-sharecard__stats"><div><h4>Minutes Listened</h4><p class="w26-sharecard__big">32,481</p></div><div><h4>Top Genre</h4><p class="w26-sharecard__big">Dream Pop</p></div></div><span class="w26-sharecard__foot">RECAP 2026</span></div><p class="cap">Share card, 9 by 16</p></div>
+<div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Laufey</li><li>2 Kendrick Lamar</li><li>3 Ali Sethi</li><li>4 The Weeknd</li><li>5 Bad Bunny</li></ol></div><div><h4>Top Songs</h4><ol><li>1 From the Start</li><li>2 Not Like Us</li><li>3 Pasoori</li><li>4 Blinding Lights</li><li>5 DtMF</li></ol></div></div>
+<div class="w26-sharecard__stats"><div><h4>Minutes Listened</h4><p class="w26-sharecard__big">32,481</p></div><div><h4>Top Genre</h4><p class="w26-sharecard__big">Jazz Pop</p></div></div><span class="w26-sharecard__foot">RECAP 2026</span></div><p class="cap">Share card, 9 by 16</p></div>
 <div class="col" style="width:402px"><div class="w26-carousel" id="car">
-<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top artists</h3><ol class="w26-names"><li><i>1</i>Kite Season</li><li><i>2</i>Neon Mango</li><li><i>3</i>Velvet Static</li><li><i>4</i>Asha &amp; the Loop</li><li><i>5</i>Low Tide Radio</li></ol></div>
-<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top songs</h3><ol class="w26-names"><li><i>1</i>Slow Orbit</li><li><i>2</i>Midnight Chai</li><li><i>3</i>Glass Harbor</li><li><i>4</i>Second Monsoon</li><li><i>5</i>Paper Rooftops</li></ol></div>
-<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top genres</h3><ol class="w26-names"><li><i>1</i>Dream Pop</li><li><i>2</i>Soft Rock</li><li><i>3</i>Indie Folk</li><li><i>4</i>City Pop</li><li><i>5</i>Lo-fi Beats</li></ol></div>
+<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top artists</h3><ol class="w26-names"><li><i>1</i>Laufey</li><li><i>2</i>Kendrick Lamar</li><li><i>3</i>Ali Sethi</li><li><i>4</i>The Weeknd</li><li><i>5</i>Bad Bunny</li></ol></div>
+<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top songs</h3><ol class="w26-names"><li><i>1</i>From the Start</li><li><i>2</i>Not Like Us</li><li><i>3</i>Pasoori</li><li><i>4</i>Blinding Lights</li><li><i>5</i>DtMF</li></ol></div>
+<div class="w26-listcard"><h3 class="w26-h w26-h--sm">Your top genres</h3><ol class="w26-names"><li><i>1</i>Jazz Pop</li><li><i>2</i>Hip-Hop</li><li><i>3</i>Pakistani Pop</li><li><i>4</i>Synth-Pop</li><li><i>5</i>Reggaeton</li></ol></div>
 </div><div class="w26-dots" id="dots" style="margin-top:18px"><i class="is-on"></i><i></i><i></i></div><p class="cap">Carousel of list cards: drag sideways</p></div>
 """,
 script="""
@@ -393,7 +393,7 @@ The two summary formats at the end of a sequence: a 9 by 16 poster built for sha
 <div class="w26-sharecard" data-theme="coral">
   <canvas class="w26-sharecard__art" data-w26-field="rings"></canvas><i class="w26-grain"></i>
   <img class="w26-sharecard__photo" src="…" alt="">
-  <div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Kite Season</li>…</ol></div><div>…</div></div>
+  <div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol><li>1 Laufey</li>…</ol></div><div>…</div></div>
   <div class="w26-sharecard__stats"><div><h4>Minutes Listened</h4><p class="w26-sharecard__big">32,481</p></div><div>…</div></div>
 </div>
 
