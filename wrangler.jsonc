@@ -1,0 +1,8 @@
+{
+  // Static showcase only: deploy.sh copies the page and the three files it loads into dist/.
+  "name": "wrapped-26-study",
+  "compatibility_date": "2025-10-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "wrapped.dhaiwat.com", "custom_domain": true }],
+  "workers_dev": false
+}
