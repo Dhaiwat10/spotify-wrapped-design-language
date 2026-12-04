@@ -2,7 +2,9 @@
 
 ![The showcase page: live tiles for themes, ramps, curves, type and components](showcase.jpg)
 
-A design system measured frame by frame from one screen recording: 13,987 frames, 60 fps, 233 seconds.
+A design system measured frame by frame from one screen recording of Spotify Wrapped 2026: 13,987 frames, 60 fps, 233 seconds.
+
+This is an unofficial study. It is not affiliated with or endorsed by Spotify.
 
 **See it move:** serve this folder and open `index.html`.
 
@@ -23,4 +25,4 @@ Rebuild everything:
 python3 build/make_tokens.py && python3 pipeline/tokens_to_css.py project && python3 build/make_components.py
 ```
 
-The recording itself, its stills and the per-scene measurement reports are not in this repository: they hold personal data. Names, numbers and covers in the previews are invented placeholders. The typeface, logo, artwork and copy of the original product are not included; Archivo and Figtree stand in for its type.
+The recording itself, its stills and the per-scene measurement reports are not in this repository: they hold personal data. Names, numbers and covers in the previews are invented placeholders. Spotify's typeface, logo, artwork and copy are not included; Archivo and Figtree stand in for its type.

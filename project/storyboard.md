@@ -1,6 +1,6 @@
 # Storyboard
 
-The recording runs 233 seconds and holds about fifty pages. They reduce to nine templates. This page lists every page in order with its frame range, so any measurement can be traced back to the frames it came from. Personal data and names in the recording are described generically here.
+The recording of Spotify Wrapped 2026 runs 233 seconds and holds about fifty pages. They reduce to nine templates. This page lists every page in order with its frame range, so any measurement can be traced back to the frames it came from. Personal data and names in the recording are described generically here.
 
 ## The nine templates
 

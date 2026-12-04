@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wrapped ’26 Study</title>
+<meta name="description" content="An unofficial, frame-by-frame design study of Spotify Wrapped 2026. Not affiliated with Spotify.">
 <link rel="stylesheet" href="project/tokens.css">
 <link rel="stylesheet" href="project/components/bundle.css">
 <script src="project/components/bundle.js"></script>
@@ -109,6 +110,7 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 
 /* footer */
 .ft { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
+.ft__credit { margin: var(--space-2) 0 0; padding: 0 var(--space-4); text-align: center; font: 400 12px/16px var(--font-body); color: var(--white-muted); }
 .ft a { display: inline-flex; align-items: center; justify-content: center; min-width: 136px; box-sizing: border-box; text-decoration: none; }
 
 @media (max-width: 680px) {
@@ -265,6 +267,7 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     <nav class="ft">
       <a class="w26-pill" href="https://github.com/Dhaiwat10/wrapped-26-study">GitHub</a>
       <a class="w26-pill w26-pill--key" href="pipeline/README.md">Workflow</a>
+      <p class="ft__credit">An unofficial study of Spotify Wrapped 2026.<br>Not affiliated with Spotify.</p>
     </nav>
   </section>
 

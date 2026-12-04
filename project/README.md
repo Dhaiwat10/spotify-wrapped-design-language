@@ -1,4 +1,4 @@
-Wrapped ’26 Study is a design system reverse-engineered from one screen recording of a 2026 year-in-review story: 13,987 frames at 60 fps on a 402 by 874 pt phone. Every frame was looked at; sizes, colours and timings below were measured from those frames. It is a private study to build new work on. It is not the original product's system, and it ships none of its typeface, logo, artwork or copy.
+Wrapped ’26 Study is a design system reverse-engineered from one screen recording of Spotify Wrapped 2026: 13,987 frames at 60 fps on a 402 by 874 pt phone. Every frame was looked at; sizes, colours and timings below were measured from those frames. It is a private study to build new work on. It is unofficial: it is not Spotify's own system, it is not affiliated with Spotify, and it ships none of Spotify's typeface, logo, artwork or copy.
 
 ## The idea in five rules
 
