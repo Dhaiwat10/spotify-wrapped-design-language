@@ -1,6 +1,6 @@
 # Wrapped ’26 Study
 
-![The showcase page: live tiles for the story screens, flowing backgrounds, five artist cards, the card pack, year picker, album collage, themes, type and easing curves](showcase.jpg)
+![The showcase page: live tiles for the story screens, flowing backgrounds, a trading card, record crate, cover grid and share card, the card pack, year picker, album collage, themes, type and easing curves](showcase.jpg)
 
 A design system measured frame by frame from one screen recording of Spotify Wrapped 2026: 13,987 frames, 60 fps, 233 seconds.
 
@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 | Folder | What it is |
 |---|---|
-| `index.html` | The showcase: every tile is the real tokens and components running. It leads with the playful pieces (story screens, artist cards, card pack, year picker, collage). |
+| `index.html` | The showcase: every tile is the real tokens and components running. It leads with the playful pieces (story screens you can swipe, a trading card, record crate, cover grid, share card, card pack, year picker, collage). |
 | `project/` | The design system: `tokens.json`, the brand book (`README.md`, `motion.md`, `backgrounds.md`, `storyboard.md`) and `components/` (stylesheet, behaviours, 29 components with previews, cover). |
 | `build/` | The generators. `make_tokens.py` writes the tokens; `make_components.py` writes every component page. Edit these, not the generated files. |
 | `pipeline/` | The reusable workflow for doing this to another recording. Start with its README. |

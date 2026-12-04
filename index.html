@@ -30,7 +30,8 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 .ttl p b { font-weight: 900; letter-spacing: -0.01em; }
 
 /* phone */
-#t-phone .w26-pager { border-radius: 46px; outline: none; cursor: pointer; }
+#t-phone .w26-pager { border-radius: 46px; outline: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#t-phone .w26-pager > .w26-swipehint { z-index: 10; }
 #t-phone:has(.w26-pager:focus-visible) { outline: 2px solid var(--key); outline-offset: 2px; }
 
 /* themes and ramp */
@@ -75,12 +76,22 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 .ty__body { font-family: var(--font-body); font-weight: 400; font-stretch: normal; font-size-adjust: none; }
 .ty__num { font-stretch: var(--stretch-hero); font-weight: 900; letter-spacing: -0.02em; }
 
-/* the five artist cards: all in view when there is room, a sideways scroll when there is not */
-.cds { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--gap, 24px); padding: 0 32px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
+/* a row of different pieces: all in view when there is room, a sideways scroll when there is not */
+@media (min-width: 1240px) { #t-cards { grid-row: span 5; } }
+.cds { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--gap, 28px); padding: 0 32px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
 .cds::-webkit-scrollbar { display: none; }
 .cds.is-fit { justify-content: center; overflow: hidden; }
-.cd { position: relative; flex: none; width: calc(325px * var(--s, 0.68)); height: calc(455px * var(--s, 0.68)); scroll-snap-align: center; }
-.cd > .w26-cardscene { position: absolute; left: 0; top: 0; width: 325px; height: 455px; transform-origin: 0 0; transform: scale(var(--s, 0.68)); }
+.cdw { flex: none; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; scroll-snap-align: center; }
+.cd { position: relative; flex: none; width: calc(var(--w, 325) * 1px * var(--s, 0.68)); height: calc(455px * var(--s, 0.68)); }
+.cd > * { position: absolute; left: 0; top: 0; width: calc(var(--w, 325) * 1px); height: 455px; transform-origin: 0 0; transform: scale(var(--s, 0.68)); }
+.pc-crate { box-sizing: border-box; padding-top: 6px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pc-crate .w26-crate { touch-action: pan-y; }
+.pc-crate .w26-hint { margin-top: 14px; }
+.pc-crate .w26-songmeta { margin-top: 16px; }
+.pc-crate .w26-songmeta .w26-eyebrow { margin-bottom: 10px; }
+.pc-grid { overflow: hidden; border-radius: 28px; background: var(--ground); isolation: isolate; }
+.pc-grid__pan { position: absolute; left: -16px; top: -209.5px; width: 402px; height: 874px; }
+.pc-share .w26-sharecard { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(0.8728); }
 
 /* year chips */
 .yc__streaks { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px); }
@@ -166,9 +177,9 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
     </div>
   </section>
 
-  <section class="tile" id="t-cards" style="--c:12;--r:4;--c6:6;--r6:4;--c2:2;--r2:4">
+  <section class="tile" id="t-cards" style="--c:12;--r:4;--c6:6;--r6:4;--c2:2;--r2:5">
     <div class="w26-glows"></div>
-    <div class="cds" aria-label="Top artist cards"></div>
+    <div class="cds" aria-label="Pieces of the language"></div>
   </section>
 
   <section class="tile" id="t-pack" style="--c:4;--r:5;--c6:3;--r6:5;--c2:2;--r2:6">
@@ -342,21 +353,82 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
         void pages[last].offsetWidth; pages[last].style.transition = '';
       }, 420);
     }
+    /* the system's first-run hint: once a visit, on the first page, and gone the moment the person swipes, clicks or presses a key */
+    var hint = document.createElement('div'), hintState = 0, hintT = 0;   // 0 not shown yet, 1 showing, 2 done
+    hint.className = 'w26-swipehint';
+    hint.innerHTML = '<div class="w26-swipehint__touch">' + W26.icons.hand + '</div><p>Swipe up for more</p>';
+    pagerEl.appendChild(hint);
+    function hintOff() { clearTimeout(hintT); hint.classList.remove('is-in'); hintState = 2; }
+    function hintOn() {
+      if (hintState !== 0 || !visible || pager.index() !== 0) return;
+      hintState = 1; hint.classList.add('is-in');
+      hintT = setTimeout(function () { hintOff(); if (!RM && visible && pager.index() === 0) auto = setTimeout(function () { step(1, true); }, 500); }, 3200);
+    }
     function schedule() {
       clearTimeout(auto);
-      if (!visible || RM) return;
+      if (!visible) return;
+      if (hintState === 0 && pager.index() === 0) { auto = setTimeout(hintOn, 1700); return; }
+      if (hintState === 1 || RM) return;
       auto = setTimeout(function () { step(1, true); }, DWELL[pager.index()]);
     }
     function step(d, fromAuto) {
       var now = performance.now();
       if (!fromAuto && now - lock < 450) return;
       lock = now;
+      if (!fromAuto) hintOff();
       if (d > 0) { if (pager.index() < last) pager.next(); else wrap(); }
       else pager.prev();
       schedule();
     }
-    tile.addEventListener('click', function (e) { e.stopPropagation(); pagerEl.focus({ preventScroll: true }); step(1); }, true);
-    ['pointerdown', 'pointerup', 'wheel'].forEach(function (type) { tile.addEventListener(type, function (e) { e.stopPropagation(); }, { capture: true, passive: true }); });
+    function canGo(d) { return d > 0 ? pager.index() < last : pager.index() > 0; }
+
+    /* click: next. The tile takes pointer and wheel input itself, so the Pager's own handlers stay out of it. */
+    var swallow = false, my0 = null, armed = false;
+    tile.addEventListener('click', function (e) { e.stopPropagation(); if (swallow) { swallow = false; return; } pagerEl.focus({ preventScroll: true }); armed = true; step(1); }, true);
+    /* mouse or pen: drag up or down */
+    tile.addEventListener('pointerdown', function (e) { e.stopPropagation(); swallow = false; my0 = e.pointerType === 'touch' ? null : e.clientY; }, { capture: true, passive: true });
+    tile.addEventListener('pointerup', function (e) { e.stopPropagation(); }, { capture: true, passive: true });
+    window.addEventListener('pointerup', function (e) {
+      if (my0 == null) return;
+      var dy = e.clientY - my0; my0 = null;
+      if (Math.abs(dy) > 44) { swallow = true; step(dy < 0 ? 1 : -1); }
+    }, { capture: true, passive: true });
+    /* touch: a vertical swipe turns the page while there is a page that way; at either end the swipe scrolls the site as usual */
+    var t0 = null, claim = null, swiped = false;
+    pagerEl.addEventListener('touchstart', function (e) { var t = e.touches[0]; t0 = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; claim = null; swiped = false; }, { passive: true });
+    pagerEl.addEventListener('touchmove', function (e) {
+      if (!t0) return;
+      var t = e.touches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+      if (claim === null) claim = Math.abs(dy) > Math.abs(dx) && canGo(dy < 0 ? 1 : -1);
+      if (!claim) return;
+      if (e.cancelable) e.preventDefault();
+      if (!swiped && Math.abs(dy) > 36) { swiped = true; step(dy < 0 ? 1 : -1); }
+    }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(function (type) { pagerEl.addEventListener(type, function () { t0 = null; }, { passive: true }); });
+    /* trackpad or wheel: the same, but only once the pointer has been moved onto the phone, so a scroll of the site that
+       happens to pass under the pointer is left alone. One page per gesture; a fresh flick inside the glide turns another. */
+    var px = -1, py = -1, wT = 0, wMine = false, wDir = 0, wAcc = 0, wDone = false, wPrev = 0, wStepT = 0;
+    pagerEl.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || Math.abs(e.clientX - px) + Math.abs(e.clientY - py) <= 6) return;
+      if (px >= 0) armed = true;
+      px = e.clientX; py = e.clientY;
+    }, { passive: true });
+    pagerEl.addEventListener('pointerleave', function () { armed = false; px = py = -1; }, { passive: true });
+    window.addEventListener('scroll', function () { armed = false; }, { passive: true });
+    tile.addEventListener('wheel', function (e) {
+      e.stopPropagation();
+      if (e.ctrlKey) return;
+      var now = performance.now(), ay = Math.abs(e.deltaY), d = e.deltaY > 0 ? 1 : -1, fresh = now - wT > 180;
+      wT = now;
+      if (fresh) { wMine = ay > 0 && ay >= Math.abs(e.deltaX) && armed && pagerEl.contains(e.target) && canGo(d); wDir = d; wAcc = 0; wDone = false; }
+      if (!wMine) { wPrev = ay; return; }
+      e.preventDefault();
+      if (d === wDir) {
+        wAcc += ay;
+        if ((wDone ? ay > wPrev * 1.8 + 6 && now - wStepT > 550 : wAcc >= 8) && canGo(d)) { wDone = true; wStepT = now; step(d); }
+      }
+      wPrev = ay;
+    }, { capture: true, passive: false });
     tile.addEventListener('keydown', function (e) {
       var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') ? -1 : 0;
       if (!d) return;
@@ -422,34 +494,69 @@ body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing:
 
   function cards() {
     var tile = $('#t-cards'), host = $('.cds', tile);
-    var ARTISTS = ['Laufey', 'Kendrick Lamar', 'Ali Sethi', 'The Weeknd', 'Bad Bunny'];
-    var STATS = [['20,736', '0.5', 'Jan 3', '148', '41 days', 'July'], ['14,102', '2', 'Feb 11', '96', '23 days', 'May'], ['9,480', '1', 'Mar 2', '61', '17 days', 'August'], ['8,215', '4', 'Jan 19', '74', '12 days', 'March'], ['6,930', '6', 'Apr 7', '52', '9 days', 'October']];   // invented numbers
-    var SPARK = ['<i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i>', '<i class="w26-sparkle" style="right:-14px;top:84px;z-index:60;transform:scale(0.45)"></i>'];
-    host.innerHTML = ARTISTS.map(function (nm, k) {
-      var st = STATS[k], fs = nm.length > 11 ? ' style="font-size:' + Math.floor(60 * 11.4 / nm.length) + 'px"' : '';
-      var spine = '<div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. ' + (k + 1) + '</span></div>';
-      return '<div class="cd"><div class="w26-cardscene">' + SPARK[k % 2] + '<div class="w26-card" role="button" tabindex="0" aria-label="Flip the ' + nm + ' card">' +
-        '<div class="w26-card__face"><div class="w26-card__photo"><span class="w26-ph w26-ph--' + [4, 2, 5, 3, 6][k] + '" data-photo="artist-' + slug(nm) + '"></span></div>' + spine + '<h3 class="w26-card__name"' + fs + '>' + nm + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>Minutes</dt><dd>' + st[0] + '</dd></div><div><dt>Top fan</dt><dd>' + st[1] + '<small>%</small></dd></div></dl><i class="w26-card__glitter"></i></div>' +
-        '<div class="w26-card__face w26-card__face--back">' + spine + '<h3 class="w26-card__name">' + nm.replace(' ', '<br>') + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>First played</dt><dd>' + st[2] + '</dd></div><div><dt>Songs played</dt><dd>' + st[3] + '</dd></div><div><dt>Longest streak</dt><dd>' + st[4] + '</dd></div><div><dt>Peak month</dt><dd>' + st[5] + '</dd></div></dl></div>' +
-        '</div></div></div>';
-    }).join('');
-    var all = $$('.w26-card', host);
-    all.forEach(function (c) {
-      function flip() { c.classList.toggle('is-flipped'); }
-      c.addEventListener('click', flip);
-      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-    });
-    /* all five side by side when they fit at a readable size; otherwise full height and a sideways scroll */
+    var SONGS = [['From the Start', 'Laufey'], ['Not Like Us', 'Kendrick Lamar'], ['Pasoori', 'Ali Sethi'], ['Blinding Lights', 'The Weeknd'], ['DtMF', 'Bad Bunny']];
+    var MORE = ['Starboy', 'HUMBLE.', 'All the Stars', 'Dákiti', 'Yonaguni'];
+    var st = ['14,102', '2', 'Feb 11', '96', '23 days', 'May'], nm = SONGS[1][1], fs = ' style="font-size:' + Math.floor(60 * 11.4 / nm.length) + 'px"';   // invented numbers
+    function li(list) { return list.map(function (t, k) { return '<li>' + (k + 1) + ' ' + t + '</li>'; }).join(''); }
+    function piece(w, cap, html) { return '<figure class="cdw"><div class="cd" style="--w:' + w + '">' + html + '</div><figcaption class="cap">' + cap + '</figcaption></figure>'; }
+
+    var spine = '<div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 2</span></div>';
+    var card = '<div class="w26-cardscene"><i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i><div class="w26-card" role="button" tabindex="0" aria-label="Flip the ' + nm + ' card">' +
+      '<div class="w26-card__face"><div class="w26-card__photo"><span class="w26-ph w26-ph--2" data-photo="artist-' + slug(nm) + '"></span></div>' + spine + '<h3 class="w26-card__name"' + fs + '>' + nm + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>Minutes</dt><dd>' + st[0] + '</dd></div><div><dt>Top fan</dt><dd>' + st[1] + '<small>%</small></dd></div></dl><i class="w26-card__glitter"></i></div>' +
+      '<div class="w26-card__face w26-card__face--back">' + spine + '<h3 class="w26-card__name">' + nm.replace(' ', '<br>') + '</h3><i class="w26-card__rule"></i><dl class="w26-card__stats"><div><dt>First played</dt><dd>' + st[2] + '</dd></div><div><dt>Songs played</dt><dd>' + st[3] + '</dd></div><div><dt>Longest streak</dt><dd>' + st[4] + '</dd></div><div><dt>Peak month</dt><dd>' + st[5] + '</dd></div></dl></div>' +
+      '</div></div>';
+    /* the crate's front sleeve is its last child */
+    var CRATE = [['Blinding Lights', 'The Weeknd'], ['DtMF', 'Bad Bunny'], ['Not Like Us', 'Kendrick Lamar'], ['Pasoori', 'Ali Sethi'], ['Starboy', 'The Weeknd']];
+    var crate = '<div class="pc-crate"><div class="w26-crate">' + CRATE.slice().reverse().map(function (sg, k) { return '<div class="w26-ph w26-ph--' + (k + 2) + '" data-photo="song-' + slug(sg[0]) + '"></div>'; }).join('') + '</div>' +
+      '<p class="w26-hint w26-hint--sm">Swipe to browse</p><div class="w26-songmeta"><p class="w26-eyebrow">On repeat</p><h3 class="w26-h w26-h--sm">' + CRATE[0][0] + '</h3><p class="w26-body w26-body--strong">' + CRATE[0][1] + '</p></div></div>';
+    var grid = '<div class="pc-grid"><div class="w26-glows"></div><div class="pc-grid__pan"><div class="w26-covergrid"></div></div><i class="w26-grain"></i></div>';
+    var share = '<div class="pc-share"><div class="w26-sharecard"><canvas class="w26-sharecard__art" data-kind="rings" aria-hidden="true"></canvas><i class="w26-grain"></i><span class="w26-sharecard__photo w26-ph w26-ph--4" data-photo="artist-' + slug(SONGS[0][1]) + '"></span>' +
+      '<div class="w26-sharecard__cols"><div><h4>Top Artists</h4><ol>' + li(SONGS.map(function (sg) { return sg[1]; })) + '</ol></div><div><h4>Top Songs</h4><ol>' + li(SONGS.map(function (sg) { return sg[0]; })) + '</ol></div></div>' +
+      '<div class="w26-sharecard__stats"><div><h4>Minutes Listened</h4><p class="w26-sharecard__big">32,481</p></div><div><h4>Top Genre</h4><p class="w26-sharecard__big">Jazz Pop</p></div></div><span class="w26-sharecard__foot">RECAP 2026</span></div></div>';
+    var WIDTHS = [325, 330, 370, 256], SUM = 1281;
+    host.innerHTML = piece(WIDTHS[0], 'Trading card', card) + piece(WIDTHS[1], 'Crate', crate) + piece(WIDTHS[2], 'Cover grid', grid) + piece(WIDTHS[3], 'Share card', share);
+
+    /* all four side by side when they fit at a readable size; otherwise full height and a sideways scroll */
     function size() {
       var W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
-      var byH = (H - 60) / 455, gap = W > 900 ? 24 : 16, byW = (W - 64 - 4 * gap) / (5 * 325), fits = byW >= 0.5;
-      host.style.setProperty('--s', Math.max(0.3, fits ? Math.min(byW, byH) : Math.min(byH, 0.72)).toFixed(4));
+      var gap = W > 900 ? 28 : 18, byH = (H - 76) / 455, byW = (W - 64 - 3 * gap) / SUM, fits = byW >= 0.6;
+      host.style.setProperty('--s', Math.max(0.3, fits ? Math.min(byW, byH) : byH).toFixed(4));
       host.style.setProperty('--gap', gap + 'px');
       host.classList.toggle('is-fit', fits);
     }
     new ResizeObserver(size).observe(host); size();
-    /* a flip runs down the row, one card after another */
-    if (!RM) looper(tile, function (later) { later(function f() { all.forEach(function (c, k) { later(function () { c.classList.toggle('is-flipped'); }, k * 170); }); later(f, 4600); }, 2400); });
+
+    /* trading card: flips on a click and by itself */
+    var c = $('.w26-card', host);
+    function flip() { c.classList.toggle('is-flipped'); }
+    c.addEventListener('click', flip);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+
+    /* crate: drag the front sleeve aside; it also turns over by itself */
+    var crEl = $('.w26-crate', host), meta = $('.w26-songmeta', host), held = false;
+    var cr = W26.Crate(crEl, { meta: meta, onChange: function (i) {
+      $('.w26-h', meta).textContent = CRATE[i][0]; $('.w26-body', meta).textContent = CRATE[i][1];
+    } });
+    crEl.addEventListener('pointerdown', function () { held = true; });
+    ['pointerup', 'pointercancel'].forEach(function (type) { window.addEventListener(type, function () { held = false; }); });
+
+    /* cover grid: the lens roams, locks on one cover, flies through it, and starts over */
+    var covers = SONGS.map(function (sg) { return sg[0]; }).concat(MORE).map(function (t) { var ph = PHOTOS['song-' + slug(t)]; return ph ? 'video/photos/' + ph.file + '?v=' + ph.v : null; }).filter(Boolean), spread = [];
+    if (covers.length >= 4) for (var r = 0; r < 11; r++) for (var col = 0; col < 5; col++) spread.push(covers[(3 * col + r) % covers.length]);   // no cover next to itself
+    var cgEl = $('.w26-covergrid', host), cg = null;
+    grain($('.pc-grid .w26-grain', host));
+
+    /* share card */
+    art($('.w26-sharecard__art', host)); grain($('.w26-sharecard .w26-grain', host));
+
+    looper(tile, function (later) {
+      cg = W26.CoverGrid(cgEl, { covers: spread, onDone: function () { later(function () { if (cg) cg.reset(); }, 900); } });
+      if (RM) return;
+      later(function f() { flip(); later(f, 4600); }, 2600);
+      later(function () { cr.nudge(); }, 1400);
+      later(function g() { if (!held) cr.next(); later(g, 3600); }, 4000);
+      later(function h() { if (cg) cg.lock((4 + Math.floor(Math.random() * 3)) * 5 + 1 + Math.floor(Math.random() * 3)); later(h, 6400); }, 3400);
+    }, function () { if (cg) { cg.stop(); cg = null; } });
   }
 
   function pack() {
