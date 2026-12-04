@@ -1,0 +1,8 @@
+# The recording's frames, stills and per-scene reports hold personal data: local only.
+evidence/
+verify/
+work/
+
+__pycache__/
+*.pyc
+.DS_Store

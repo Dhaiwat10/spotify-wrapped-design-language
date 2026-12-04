@@ -1,0 +1,26 @@
+<!-- @dsCard group="Story frame" height=530 subtitle="One page pushes the next off the top" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pager</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.w26-pager { zoom: 0.5; outline: none; }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="w26-pager" data-w26-pager id="pg">
+  <section class="w26-story" data-w26-story data-bar="none" data-art="arcs" data-grain data-timer="1800" data-next><div class="w26-story__body"><h2 class="w26-h" data-reveal="title">New year, same<br>old favourites?</h2><p class="w26-body" data-reveal="fade">Let’s take a look.</p></div></section>
+  <section class="w26-story" data-theme="coral" data-w26-story data-bar="none" data-art="rings" data-grain data-timer="1800" data-next><div class="w26-story__body"><h2 class="w26-h w26-h--light" data-reveal="title">You wandered through<br><b>214 genres</b></h2><p class="w26-body" data-reveal="fade">Your calves must be sore.</p></div></section>
+  <section class="w26-story" data-theme="lime" data-w26-story data-bar="none" data-art="blobs" data-grain data-timer="1800" data-next><div class="w26-story__body"><h2 class="w26-h" data-reveal="title">You listened a lot<br>this year</h2><p class="w26-body" data-reveal="fade">We kept a tally.</p></div></section>
+</div><p class="cap">Scroll, swipe, use the arrow keys, or tap Next</p></div>
+<script>
+var pg = document.getElementById('pg'); if (window.W26) pg.appendChild(W26.TopBar().el);
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

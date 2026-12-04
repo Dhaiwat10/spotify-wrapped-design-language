@@ -1,0 +1,26 @@
+<!-- @dsCard group="Cards" height=600 subtitle="A foil pack that rips open" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardPack</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.w26-pack { zoom: 0.85; } .wrap { height: 470px; overflow: hidden; padding: 0 30px; }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="wrap"><div class="w26-pack" id="pk"><div class="w26-pack__strip"></div><div class="w26-pack__body"><h3 class="w26-pack__title">Your<br>Top 5<br>Artists</h3><span class="w26-pack__lockup">2026 <em>RECAP</em></span><p class="w26-pack__caption">Card pack<span>#1-5</span></p></div></div></div>
+<p class="w26-hint" style="margin-top:14px">Swipe to rip open</p><p class="cap"><button class="w26-pill w26-pill--sm" id="rip">Rip</button> <button class="w26-pill w26-pill--sm" id="rst">Reset</button></p></div>
+<script>
+var pk = document.getElementById('pk');
+document.getElementById('rip').addEventListener('click', function () { pk.classList.add('is-ripped'); });
+document.getElementById('rst').addEventListener('click', function () { pk.classList.remove('is-ripped'); });
+pk.addEventListener('click', function () { pk.classList.toggle('is-ripped'); });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

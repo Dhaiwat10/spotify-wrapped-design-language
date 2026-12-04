@@ -1,0 +1,33 @@
+<!-- @dsCard group="Actions" height=560 subtitle="Pick a year; the theme, glow and content change together" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YearChips</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+</style>
+</head>
+<body class="w26-stage">
+<div class="col"><section class="w26-story w26-story--half" id="ys" data-w26-story data-glows data-grain><canvas class="w26-story__art w26-story__art--sharp" data-w26-streaks id="st"></canvas><i class="w26-edgeglow"></i>
+<div class="w26-story__body w26-story__body--top" style="padding-top:200px"><p class="w26-label" style="margin-bottom:18px">Your top song of</p><p class="w26-hero w26-hero--year" id="yr">2019</p><div class="w26-cover w26-ph w26-ph--1" id="cv" style="width:196px;height:196px;margin-top:30px"></div><p class="w26-h w26-h--sm" id="sg" style="margin-top:22px">Slow Orbit</p></div>
+<div class="w26-chips" id="chips" style="position:absolute;left:0;bottom:118px;z-index:3"><div class="w26-chips__row"><button class="w26-chip">2016</button><button class="w26-chip">2017</button><button class="w26-chip">2018</button><button class="w26-chip">2019</button><button class="w26-chip">2020</button><button class="w26-chip">2021</button><button class="w26-chip">2022</button><button class="w26-chip">2023</button><button class="w26-chip">2024</button><button class="w26-chip">2025</button></div></div>
+</section><p class="cap">Tap a year</p></div>
+<script>
+var songs = ['Paper Rooftops', 'Second Monsoon', 'Glass Harbor', 'Slow Orbit', 'Midnight Chai', 'Low Tide', 'Marigold Hour', 'Static Bloom', 'Night Bus Home', 'Saffron Sky'];
+var yr = document.getElementById('yr'), sg = document.getElementById('sg'), cv = document.getElementById('cv'), st = document.getElementById('st'), box = [yr, sg, cv];
+if (window.W26) W26.YearChips(document.getElementById('chips'), { start: 3, onChange: function (i, chip, instant) {
+  function fill() { yr.textContent = chip.textContent; sg.textContent = songs[i]; cv.className = 'w26-cover w26-ph w26-ph--' + (i % 6 + 1); }
+  if (instant) { fill(); return; }
+  box.forEach(function (e) { e.style.transition = 'opacity 83ms linear'; e.style.opacity = 0; });
+  if (st.__w26 && st.__w26.warp) { st.__w26.warp(true); setTimeout(function () { st.__w26.warp(false); }, 470); }
+  setTimeout(function () { fill(); box.forEach(function (e) { e.style.transition = 'opacity 430ms linear'; e.style.opacity = 1; }); }, 280);
+} });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

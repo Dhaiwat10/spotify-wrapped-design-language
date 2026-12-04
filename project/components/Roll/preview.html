@@ -1,0 +1,29 @@
+<!-- @dsCard group="Type and data" height=190 subtitle="Clock groups that roll to a new value" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+</style>
+</head>
+<body class="w26-stage w26-stage--center">
+<div data-theme="coral" class="col"><p class="w26-eyebrow w26-eyebrow--strong" style="color:var(--key)">On January 1 at</p><p class="w26-h w26-h--date" style="color:var(--key)"><span class="w26-roll" id="hh">3</span>:<span class="w26-roll" id="mm">38</span> <span class="w26-roll" id="ap">PM</span></p>
+<p class="cap"><button class="w26-pill w26-pill--sm" id="tick">Next time</button></p></div>
+<script>
+var times = [['3', '38', 'PM'], ['11', '02', 'PM'], ['6', '15', 'AM'], ['12', '47', 'AM']], k = 0;
+document.getElementById('tick').addEventListener('click', function () {
+  k = (k + 1) % times.length; var t = times[k];
+  W26.Roll(document.getElementById('hh'), t[0]);
+  setTimeout(function () { W26.Roll(document.getElementById('mm'), t[1]); }, 110);
+  setTimeout(function () { W26.Roll(document.getElementById('ap'), t[2]); }, 220);
+});
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

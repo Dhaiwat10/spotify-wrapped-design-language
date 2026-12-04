@@ -1,0 +1,50 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover</title>
+<style>
+html, body { margin: 0; background: var(--ground); }
+.cover { position: relative; width: 960px; height: 320px; overflow: hidden; background: var(--ground); }
+.cover svg { position: absolute; left: 0; top: 0; display: block; }
+.sq { rx: var(--radius-none); }
+.b-lilac { fill: var(--lilac); }
+.b-deep { fill: var(--key-glow); }
+.b-coral { fill: var(--coral); }
+.b-lime { fill: var(--lime); }
+.disc { fill: var(--white); }
+.arc { fill: none; stroke: var(--ground); stroke-width: var(--space-2); }
+.text { position: absolute; left: var(--space-8); right: var(--space-8); bottom: 32px; }
+.name { margin: 0; font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: 60px; line-height: 0.95; letter-spacing: 0; white-space: nowrap; color: var(--key); }
+.tag { margin: var(--space-3) 0 0; white-space: nowrap; font: 400 14px/18px var(--font-body); color: var(--white-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<!--
+  blocks: lilac 360x120, key-glow 120x120 holding a white disc of size-control-lg (48), coral 280x120, lime 200x120
+  arrangement: top-band skeleton, a flush strip of unequal bands bleeding off the top and both sides, because this system keeps its colour in a band at the top edge and its text on the ground below; the name is also too wide for the 440 zone
+  pattern: literal motif row, concentric arcs born at an edge (the ripple field art), cut out of the lilac and lime blocks in ground
+  scales: block sides are multiples of space-8 (40); arc pitch space-6 (24), arc stroke space-2 (8); corners radius-none; disc rx half of 48
+-->
+<svg width="960" height="120" viewBox="0 0 960 120" aria-hidden="true">
+  <defs><clipPath id="band"><rect width="960" height="120"/></clipPath></defs>
+  <rect class="sq b-lilac" x="0" y="0" width="360" height="120"/>
+  <rect class="sq b-deep" x="360" y="0" width="120" height="120"/>
+  <rect class="sq b-coral" x="480" y="0" width="280" height="120"/>
+  <rect class="sq b-lime" x="760" y="0" width="200" height="120"/>
+  <rect class="disc" x="396" y="36" width="48" height="48" rx="24"/>
+  <g clip-path="url(#band)">
+    <circle class="arc" cx="180" cy="0" r="40"/><circle class="arc" cx="180" cy="0" r="64"/><circle class="arc" cx="180" cy="0" r="88"/><circle class="arc" cx="180" cy="0" r="112"/>
+    <circle class="arc" cx="860" cy="120" r="40"/><circle class="arc" cx="860" cy="120" r="64"/><circle class="arc" cx="860" cy="120" r="88"/>
+  </g>
+</svg>
+<div class="text">
+  <p class="name">Wrapped ’26 Study</p>
+  <p class="tag">A story system measured frame by frame: one ground, one key colour, art at the edges.</p>
+</div>
+</div>
+</body>
+</html>

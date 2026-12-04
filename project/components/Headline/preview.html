@@ -1,0 +1,24 @@
+<!-- @dsCard group="Type and data" height=290 width=1290 subtitle="The copy block: eyebrow, headline, one line of body" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.crop { height: 200px; } .crop > .w26-story { top: -337px; }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="crop"><section class="w26-story" data-w26-story data-bar="none"><div class="w26-story__body"><h2 class="w26-h">New year, same<br>old favourites?</h2><p class="w26-body">Let’s take a look.</p></div></section></div><p class="cap">Teaser: display-md, then body</p></div>
+<div class="col"><div class="crop"><section class="w26-story" data-theme="coral" data-w26-story data-bar="none"><div class="w26-story__body"><h2 class="w26-h w26-h--light">You wandered through<br><b>214 genres</b></h2><p class="w26-body">Your calves must be sore.</p></div></section></div><p class="cap">Statistic: only the number is heavy</p></div>
+<div class="col"><div class="crop"><section class="w26-story" data-theme="lime" data-w26-story data-bar="none"><div class="w26-story__body"><p class="w26-eyebrow">Your club this year</p><h2 class="w26-h w26-h--reveal">The Night Shift</h2><p class="w26-body">You pressed play after midnight on <b>212 days</b>.</p></div></section></div><p class="cap">Reveal: eyebrow, display-reveal, body with bold data</p></div>
+<script>
+
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

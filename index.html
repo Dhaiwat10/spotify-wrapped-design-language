@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrapped ’26 Study</title>
+<link rel="stylesheet" href="project/tokens.css">
+<link rel="stylesheet" href="project/components/bundle.css">
+<script src="project/components/bundle.js"></script>
+<style>
+:root { color-scheme: dark; }
+html, body { margin: 0; background: var(--ground); }
+body { color: var(--key); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+
+.bento { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: var(--space-6); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 84px; gap: 14px; grid-auto-flow: row dense; }
+.tile { position: relative; min-width: 0; overflow: hidden; border-radius: 24px; background: var(--surface); border: 1px solid var(--card-stroke); color: var(--key); grid-column: span var(--c); grid-row: span var(--r); }
+@media (max-width: 1100px) { .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tile { grid-column: span var(--c6); grid-row: span var(--r6); } .th__hex { left: var(--space-3); font-size: 11px; } }
+@media (max-width: 680px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 80px; gap: 12px; padding: var(--space-3); } .tile { grid-column: span var(--c2); grid-row: span var(--r2); } }
+
+.fit { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; transform: translate(-50%, -50%) scale(0.01); }
+.cap { font: 400 11px/14px var(--font-body); color: var(--white-muted); letter-spacing: 0.02em; white-space: nowrap; }
+.disp { font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); }
+
+/* title */
+.ttl-art { position: absolute; left: -3%; top: -8%; width: 106%; height: 116%; filter: blur(6px); }
+.ttl { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: 0 var(--space-6); text-align: center; }
+.ttl h1 { margin: 0; font-weight: 900; font-size: clamp(38px, 6.4vw, 84px); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
+.ttl p { margin: 0; font-weight: 450; letter-spacing: 0.05em; font-size: clamp(14px, 1.6vw, 20px); line-height: 1.2; }
+.ttl p b { font-weight: 900; letter-spacing: -0.01em; }
+
+/* phone */
+#t-phone .w26-pager { border-radius: 46px; outline: none; cursor: pointer; }
+#t-phone:has(.w26-pager:focus-visible) { outline: 2px solid var(--key); outline-offset: 2px; }
+
+/* themes and ramp */
+.th { position: absolute; inset: 0; display: flex; }
+.th__b { flex: 1 1 0; position: relative; border: 0; padding: 0; margin: 0; cursor: pointer; transition: flex-grow var(--dur-morph) var(--ease-out); }
+.th__b[aria-pressed="true"] { flex-grow: 2.2; }
+.th__b:focus-visible { outline: 2px solid var(--white); outline-offset: -4px; }
+.th__hex { position: absolute; left: var(--space-4); bottom: var(--space-3); font-family: var(--font-display); font-stretch: var(--stretch-display); font-size-adjust: var(--cap-adjust); font-weight: 450; letter-spacing: 0.05em; font-size: 13px; line-height: 16px; color: var(--on-key); }
+.th__b[aria-pressed="true"] .th__hex { font-weight: 900; letter-spacing: 0; }
+.rp { position: absolute; inset: 0; display: flex; }
+.rp i { flex: 1; transition: background-color var(--dur-glow) var(--ease-in-out); }
+
+/* every frame */
+.ef { position: absolute; inset: var(--space-5); display: flex; align-items: center; gap: var(--space-6); }
+.ef__dots { position: relative; flex: 1; align-self: stretch; min-width: 0; display: flex; align-items: center; }
+.ef__dots canvas { display: block; }
+.ef__num { flex: none; width: 3.75em; margin: 0; text-align: right; white-space: nowrap; font-family: var(--font-display); font-stretch: var(--stretch-hero); font-size-adjust: var(--cap-adjust); font-weight: 900; font-size: clamp(40px, 4.6vw, 62px); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; transition: text-shadow 1300ms var(--ease-out); }
+.ef__num.is-glow { text-shadow: var(--glow-hero); }
+
+/* curves */
+.cv { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); align-content: center; gap: var(--space-5) var(--space-4); }
+.crv { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); }
+.crv__plot { position: relative; width: 100%; max-width: 150px; aspect-ratio: 1; margin: 0 auto; border-left: 1px solid var(--track); border-bottom: 1px solid var(--track); box-sizing: border-box; }
+.crv__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.crv__ref { fill: none; stroke: var(--card-stroke); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.crv__line { fill: none; stroke: var(--key); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.crv__x, .crv__y, .crv__m { position: absolute; inset: 0; }
+.crv__dot { position: absolute; left: 0; bottom: 0; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; background: var(--key); box-shadow: 0 0 10px var(--key-glow); }
+.crv__track { position: relative; width: 100%; max-width: 150px; height: 10px; margin: 0 auto; }
+.crv__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--track); }
+.crv__track .crv__dot { bottom: 50%; }
+.crv .cap { text-align: center; }
+
+/* entrance timeline */
+.tl { position: absolute; inset: var(--space-6) var(--space-6) var(--space-5); display: flex; flex-direction: column; }
+.tl__plot { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+.tl__row { position: relative; height: 10px; }
+.tl__bar { position: absolute; top: 0; height: 10px; border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
+.tl__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--key); transform-origin: 0 50%; transform: scaleX(0); }
+.tl__row--push .tl__fill { background: var(--white-muted); }
+.tl__n { position: absolute; top: 50%; transform: translate(8px, -50%); }
+.tl__n--pre { transform: translate(calc(-100% - 8px), -50%); }
+.tl__axis { position: relative; height: 16px; margin-top: var(--space-3); border-top: 1px solid var(--track); }
+.tl__axis span { position: absolute; top: 4px; transform: translateX(-50%); }
+.tl__axis span:first-child { transform: none; }
+.tl__head { position: absolute; top: -6px; bottom: 0; width: 1px; background: var(--white); pointer-events: none; }
+.tl__head .cap { position: absolute; top: -14px; left: 0; transform: translateX(-50%); color: var(--white); font-variant-numeric: tabular-nums; }
+
+/* field art */
+.fa { position: absolute; inset: var(--space-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.fa__cell { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.fa__frame { position: relative; flex: 1; width: 100%; }
+.fa__frame .w26-story { border-radius: 40px; }
+
+/* type */
+.ty { position: absolute; inset: var(--space-6); display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-4); align-items: center; }
+.ty__big { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.ty__aa { font-weight: 900; font-size: clamp(110px, 13vw, 190px); line-height: 0.9; letter-spacing: -0.02em; }
+.ty__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); }
+.ty__grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.ty__s { font-size: clamp(48px, 5vw, 70px); line-height: 1; }
+.ty__light { font-weight: 450; letter-spacing: 0.05em; }
+.ty__cond { font-family: var(--font-condensed); font-stretch: var(--stretch-condensed); font-weight: 800; }
+.ty__body { font-family: var(--font-body); font-weight: 400; font-stretch: normal; font-size-adjust: none; }
+.ty__num { font-stretch: var(--stretch-hero); font-weight: 900; letter-spacing: -0.02em; }
+
+/* year chips */
+.yc__streaks { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px); }
+#t-years .w26-edgeglow { border-radius: inherit; }
+.yc__body { position: absolute; left: 0; right: 0; top: 0; bottom: 72px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); }
+.yc__cover { width: min(42%, 170px); aspect-ratio: 1; }
+.yc__body .w26-h { margin: 0; }
+#t-years .w26-chips { position: absolute; left: 0; bottom: var(--space-6); z-index: 3; }
+
+/* chrome */
+.chrome .w26-topbar { top: 18px; }
+
+/* footer */
+.ft { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); }
+.ft a { display: inline-flex; align-items: center; justify-content: center; min-width: 136px; box-sizing: border-box; text-decoration: none; }
+
+@media (max-width: 680px) {
+  .ef { flex-direction: column-reverse; align-items: stretch; gap: var(--space-3); }
+  .ef__num { width: auto; text-align: left; }
+  .ty { grid-template-columns: 1fr; align-content: center; }
+  .fa { gap: var(--space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th__b, .rp i, .ef__num { transition: none; }
+  .w26-pager > .w26-story { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="bento">
+
+  <section class="tile" id="t-title" style="--c:8;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
+    <canvas class="ttl-art" aria-hidden="true"></canvas>
+    <i class="w26-grain"></i>
+    <div class="ttl disp">
+      <h1 data-reveal="title">Wrapped ’26 Study</h1>
+      <p data-reveal="fade"><b>13,987</b> frames · <b>60</b> fps · <b>233</b> s</p>
+    </div>
+  </section>
+
+  <section class="tile" id="t-phone" style="--c:4;--r:8;--c6:3;--r6:8;--c2:2;--r2:9">
+    <div class="fit" id="phone-fit">
+      <div class="w26-pager" id="pager" aria-label="Story">
+        <section class="w26-story" data-bar="none" data-timer="1800" data-next>
+          <canvas class="w26-story__art" data-kind="arcs" aria-hidden="true"></canvas><i class="w26-grain"></i>
+          <div class="w26-story__body"><h2 class="w26-h" data-reveal="title">New year, same<br>old favourites?</h2><p class="w26-body" data-reveal="fade">Let’s take a look.</p></div>
+        </section>
+        <section class="w26-story" data-bar="none" data-next data-share="Share this story">
+          <canvas class="w26-story__art" data-kind="rings" aria-hidden="true"></canvas><i class="w26-grain"></i>
+          <div class="w26-story__body w26-story__body--count"><div class="w26-count"><p class="w26-label" data-reveal>Your taste, in years</p><p class="w26-hero" data-w26-count="64" data-reveal>0</p></div><p class="w26-body" data-reveal="fade" data-delay="1400">You leaned on songs<br>from the <b>late 90s</b>.</p></div>
+        </section>
+        <section class="w26-story" data-bar="none" data-glows data-timer="3000" data-next>
+          <i class="w26-grain"></i>
+          <div class="w26-story__body"><h2 class="w26-h w26-h--sm" data-reveal="title" style="margin-bottom:27px">Your top genres</h2>
+            <ol class="w26-ranklist">
+              <li class="is-active" data-reveal><span class="w26-ranklist__n">1</span><span class="w26-ranklist__t">Dream Pop</span><span class="w26-eq w26-eq--row"></span><span class="w26-ranklist__hint">Tap to change tracks</span></li>
+              <li data-reveal><span class="w26-ranklist__n">2</span><span class="w26-ranklist__t">Soft Rock</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">3</span><span class="w26-ranklist__t">Indie Folk</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">4</span><span class="w26-ranklist__t">City Pop</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+              <li data-reveal><span class="w26-ranklist__n">5</span><span class="w26-ranklist__t">Lo-fi Beats</span><svg class="w26-ranklist__icon" viewBox="0 0 15 17.3" aria-hidden="true"><path d="M0 0l15 8.65L0 17.3z"/></svg></li>
+            </ol>
+          </div>
+        </section>
+        <section class="w26-story" data-bar="none" data-glows data-timer="4100" data-next data-share="Share this story" data-badge="TOP|20">
+          <i class="w26-grain"></i>
+          <div class="w26-story__body w26-story__body--top" style="padding-top:150px"><div class="w26-cover w26-ph w26-ph--4" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>Slow Orbit</h2><p class="w26-body w26-body--strong" data-reveal>Kite Season</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>212 times</b>.</p></div></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-themes" style="--c:4;--r:2;--c6:3;--r6:2;--c2:2;--r2:2">
+    <div class="th">
+      <button class="th__b" data-t="lilac" style="background:var(--lilac)" aria-pressed="true"><span class="th__hex"></span></button>
+      <button class="th__b" data-t="coral" style="background:var(--coral)" aria-pressed="false"><span class="th__hex"></span></button>
+      <button class="th__b" data-t="lime" style="background:var(--lime)" aria-pressed="false"><span class="th__hex"></span></button>
+    </div>
+  </section>
+
+  <section class="tile" id="t-ramp" style="--c:4;--r:2;--c6:3;--r6:2;--c2:2;--r2:2">
+    <div class="rp" aria-hidden="true">
+      <i style="background:var(--ramp-1)" title="--ramp-1"></i><i style="background:var(--ramp-2)" title="--ramp-2"></i><i style="background:var(--ramp-3)" title="--ramp-3"></i><i style="background:var(--ramp-4)" title="--ramp-4"></i><i style="background:var(--ramp-5)" title="--ramp-5"></i><i style="background:var(--ramp-6)" title="--ramp-6"></i><i style="background:var(--ramp-7)" title="--ramp-7"></i><i style="background:var(--ramp-8)" title="--ramp-8"></i>
+    </div>
+  </section>
+
+  <section class="tile" id="t-frames" style="--c:8;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
+    <div class="ef">
+      <div class="ef__dots"><canvas aria-hidden="true"></canvas></div>
+      <p class="ef__num" aria-label="13,987">0</p>
+    </div>
+  </section>
+
+  <section class="tile" id="t-curves" style="--c:7;--r:3;--c6:6;--r6:3;--c2:2;--r2:5">
+    <div class="cv"></div>
+  </section>
+
+  <section class="tile" id="t-timeline" style="--c:5;--r:3;--c6:6;--r6:3;--c2:2;--r2:4">
+    <div class="tl">
+      <div class="tl__plot"></div>
+      <div class="tl__axis"></div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-fields" style="--c:6;--r:4;--c6:6;--r6:4;--c2:2;--r2:3">
+    <div class="fa">
+      <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="rings" aria-hidden="true"></canvas><i class="w26-grain"></i></div></div><span class="cap">rings</span></div>
+      <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="blobs" aria-hidden="true"></canvas><i class="w26-grain"></i></div></div><span class="cap">blobs</span></div>
+      <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="fan" aria-hidden="true"></canvas><i class="w26-grain"></i></div></div><span class="cap">fan</span></div>
+      <div class="fa__cell"><div class="fa__frame"><div class="fit w26-story"><canvas class="w26-story__art" data-kind="portal" aria-hidden="true"></canvas><i class="w26-grain"></i><div class="w26-portal"></div></div></div><span class="cap">portal</span></div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-type" style="--c:6;--r:4;--c6:6;--r6:4;--c2:2;--r2:5">
+    <div class="ty">
+      <div class="ty__big"><span class="ty__aa disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">125% · 900</span></div>
+      <div class="ty__grid">
+        <div><span class="ty__s ty__light disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">450</span></div>
+        <div><span class="ty__s ty__cond disp" data-reveal>Aa</span><span class="cap" data-reveal="fade">62%</span></div>
+        <div><span class="ty__s ty__body" data-reveal>Aa</span><span class="cap" data-reveal="fade">Figtree</span></div>
+        <div><span class="ty__s ty__num disp" data-reveal>64</span><span class="cap" data-reveal="fade">90%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-card" style="--c:4;--r:5;--c6:3;--r6:5;--c2:2;--r2:6">
+    <div class="w26-glows"></div>
+    <div class="fit w26-cardscene">
+      <i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-30px;top:330px;z-index:60;transform:scale(0.7)"></i><i class="w26-sparkle" style="right:-14px;top:84px;z-index:60;transform:scale(0.45)"></i>
+      <div class="w26-card" role="button" tabindex="0" aria-label="Flip card">
+        <div class="w26-card__face">
+          <div class="w26-card__photo"><span class="w26-ph w26-ph--4"></span></div>
+          <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
+          <h3 class="w26-card__name">Kite Season</h3><i class="w26-card__rule"></i>
+          <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>20,736</dd></div><div><dt>Top fan</dt><dd>0.5<small>%</small></dd></div></dl><i class="w26-card__glitter"></i>
+        </div>
+        <div class="w26-card__face w26-card__face--back">
+          <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
+          <h3 class="w26-card__name">Kite<br>Season</h3><i class="w26-card__rule"></i>
+          <dl class="w26-card__stats"><div><dt>First played</dt><dd>Jan 3</dd></div><div><dt>Songs played</dt><dd>148</dd></div><div><dt>Longest streak</dt><dd>41 days<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>July</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-pack" style="--c:4;--r:5;--c6:3;--r6:5;--c2:2;--r2:6">
+    <div class="fit w26-pack" role="button" tabindex="0" aria-label="Rip open"><div class="w26-pack__strip"></div><div class="w26-pack__body"><h3 class="w26-pack__title">Your<br>Top 5<br>Artists</h3><span class="w26-pack__lockup">2026 <em>RECAP</em></span><p class="w26-pack__caption">Card pack<span>#1-5</span></p></div></div>
+  </section>
+
+  <section class="tile" id="t-years" data-theme="lilac" data-theme-target style="--c:4;--r:5;--c6:6;--r6:4;--c2:2;--r2:6">
+    <canvas class="yc__streaks" aria-hidden="true"></canvas>
+    <i class="w26-edgeglow"></i>
+    <div class="yc__body"><p class="w26-hero w26-hero--year yc__year">2019</p><div class="yc__cover w26-ph w26-ph--4"></div><p class="w26-h w26-h--sm yc__song">Slow Orbit</p></div>
+    <div class="w26-chips"><div class="w26-chips__row"><button class="w26-chip">2016</button><button class="w26-chip">2017</button><button class="w26-chip">2018</button><button class="w26-chip">2019</button><button class="w26-chip">2020</button><button class="w26-chip">2021</button><button class="w26-chip">2022</button><button class="w26-chip">2023</button><button class="w26-chip">2024</button><button class="w26-chip">2025</button></div></div>
+  </section>
+
+  <section class="tile" id="t-chrome" style="--c:5;--r:3;--c6:6;--r6:3;--c2:2;--r2:3">
+    <div class="fit chrome">
+      <div class="w26-timer"><span class="w26-timer__fill"></span></div>
+      <div class="w26-controls"><div class="w26-next"><span class="w26-next__label">Next</span><button class="w26-iconbtn" aria-label="Next"></button></div><button class="w26-pill">Share this story</button><button class="w26-badge">TOP<b>20</b></button></div>
+    </div>
+  </section>
+
+  <section class="tile" id="t-collage" style="--c:4;--r:3;--c6:3;--r6:4;--c2:2;--r2:4">
+    <div class="fit w26-collage w26-collage--tilt"><div class="w26-ph w26-ph--4" data-reveal="tile"></div><div class="w26-ph w26-ph--2" data-reveal="tile"></div><div class="w26-ph w26-ph--5" data-reveal="tile"></div><div class="w26-ph w26-ph--3" data-reveal="tile"></div><div class="w26-ph w26-ph--6" data-reveal="tile"></div></div>
+  </section>
+
+  <section class="tile" id="t-foot" style="--c:3;--r:3;--c6:6;--r6:2;--c2:2;--r2:2">
+    <nav class="ft">
+      <a class="w26-pill" href="https://github.com/Dhaiwat10/wrapped-26-study">GitHub</a>
+      <a class="w26-pill w26-pill--key" href="pipeline/README.md">Workflow</a>
+    </nav>
+  </section>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var root = document.documentElement, T0 = performance.now();
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function tok(name, el) { return getComputedStyle(el || root).getPropertyValue(name).trim(); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function clock() { return (performance.now() - T0) / 1000; }
+
+  $$('.w26-grain').forEach(function (g) { g.__w26 = 1; });
+
+  var watchers = new Map();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { (watchers.get(en.target) || []).forEach(function (fn) { fn(en.isIntersecting); }); });
+  }, { rootMargin: '60px' });
+  function onVisible(el, fn) { if (!watchers.has(el)) { watchers.set(el, []); io.observe(el); } watchers.get(el).push(fn); }
+
+  function pausable(el, make) {
+    var inst = make();
+    onVisible(el, function (v) {
+      if (v && !inst) inst = make();
+      else if (!v && inst) { if (inst.stop) inst.stop(); inst = null; }
+    });
+    return { get: function () { return inst; } };
+  }
+  function art(canvas, opts) {
+    return pausable(canvas, function () { return W26.FieldArt(canvas, Object.assign({ kind: canvas.getAttribute('data-kind') }, opts || {}, { time: clock() })); });
+  }
+  function grain(el) { return pausable(el, function () { return W26.Grain(el); }); }
+
+  function looper(el, run, halt) {
+    var timers = [], on = false;
+    function later(fn, ms) {
+      var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); if (on) fn(); }, ms);
+      timers.push(id);
+    }
+    onVisible(el, function (v) {
+      if (v && !on) { on = true; run(later); }
+      else if (!v && on) { on = false; timers.forEach(clearTimeout); timers = []; if (halt) halt(); }
+    });
+  }
+  function rafLoop(el, fn) {
+    var raf = 0, prev = 0;
+    function tick(now) { var dt = Math.min(100, now - prev); prev = now; fn(dt); raf = requestAnimationFrame(tick); }
+    onVisible(el, function (v) {
+      if (v && !raf) { prev = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (!v && raf) { cancelAnimationFrame(raf); raf = 0; }
+    });
+  }
+  function fit(inner, W, H, pad) {
+    var box = inner.parentElement;
+    inner.style.width = W + 'px'; inner.style.height = H + 'px';
+    function size() {
+      var s = Math.max(0.05, Math.min((box.clientWidth - 2 * pad) / W, (box.clientHeight - 2 * pad) / H));
+      inner.style.transform = 'translate(-50%, -50%) scale(' + s.toFixed(4) + ')';
+    }
+    new ResizeObserver(size).observe(box); size();
+  }
+
+  function title() {
+    var t = $('#t-title');
+    art($('canvas', t), { kind: 'arcs' });
+    grain($('.w26-grain', t));
+    W26.Reveal(t);
+  }
+
+  function phone() {
+    var tile = $('#t-phone'), fitEl = $('#phone-fit'), pagerEl = $('#pager');
+    var pages = $$('.w26-story', pagerEl);
+    pages.forEach(function (p) {
+      var c = $('canvas', p); if (c) art(c);
+      grain($('.w26-grain', p));
+      W26.Story(p);
+    });
+    var bar = W26.TopBar(); pagerEl.appendChild(bar.el);
+    var NOW = [null, null, ['Midnight Chai', 'Neon Mango'], ['Slow Orbit', 'Kite Season']];
+    var pager = W26.Pager(pagerEl, { onChange: function (i) { if (NOW[i]) bar.nowPlaying.open(NOW[i][0], NOW[i][1]); else bar.nowPlaying.close(); } });
+    fit(fitEl, 402, 874, 16);
+
+    var DWELL = [3900, 5400, 5200, 6800], last = pages.length - 1, auto = 0, lock = 0, visible = false, shown = false, born = performance.now();
+    function wrap() {
+      pages.forEach(function (p, j) { if (j !== last) p.style.transition = 'none'; });
+      pages[0].classList.remove('is-above'); pages[0].classList.add('is-below');
+      void pagerEl.offsetWidth;
+      pages[0].style.transition = '';
+      pager.go(0);
+      pages[last].classList.remove('is-below'); pages[last].classList.add('is-above');
+      void pagerEl.offsetWidth;
+      pages.forEach(function (p, j) { if (j !== last) p.style.transition = ''; });
+      setTimeout(function () {
+        if (pager.index() !== 0) return;
+        pages[last].style.transition = 'none';
+        pages[last].classList.remove('is-above'); pages[last].classList.add('is-below');
+        void pages[last].offsetWidth; pages[last].style.transition = '';
+      }, 420);
+    }
+    function schedule() {
+      clearTimeout(auto);
+      if (!visible || RM) return;
+      auto = setTimeout(function () { step(1, true); }, DWELL[pager.index()]);
+    }
+    function step(d, fromAuto) {
+      var now = performance.now();
+      if (!fromAuto && now - lock < 450) return;
+      lock = now;
+      if (d > 0) { if (pager.index() < last) pager.next(); else wrap(); }
+      else pager.prev();
+      schedule();
+    }
+    tile.addEventListener('click', function (e) { e.stopPropagation(); pagerEl.focus({ preventScroll: true }); step(1); }, true);
+    ['pointerdown', 'pointerup', 'wheel'].forEach(function (type) { tile.addEventListener(type, function (e) { e.stopPropagation(); }, { capture: true, passive: true }); });
+    tile.addEventListener('keydown', function (e) {
+      var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation(); step(d);
+    }, true);
+    onVisible(tile, function (v) {
+      visible = v;
+      if (v) { if (!shown && performance.now() - born > 700) W26.play(pages[pager.index()]); shown = true; schedule(); }
+      else clearTimeout(auto);
+    });
+  }
+
+  function themes() {
+    var btns = $$('#t-themes .th__b');
+    function sync() { var cur = root.getAttribute('data-theme'); btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === cur)); }); }
+    btns.forEach(function (b) {
+      var t = b.getAttribute('data-t');
+      $('.th__hex', b).textContent = tok('--' + t).toUpperCase();
+      b.setAttribute('aria-label', t);
+      b.addEventListener('click', function () { root.setAttribute('data-theme', t); sync(); });
+    });
+    sync();
+  }
+
+  function frames() {
+    var tile = $('#t-frames'), box = $('.ef__dots', tile), cv = $('canvas', box), num = $('.ef__num', tile), ctx = cv.getContext('2d');
+    var COLS = 187, ROWS = 75, N = 13987, SWEEP = 5600, HOLD = 1800;
+    var cs = 1, d = 1, g = 0, lit = 0, key = '', off = '', acc = 0, shown = -1;
+    function dot(i) { var c = (i / ROWS) | 0, r = i - c * ROWS; ctx.fillRect(c * cs + g, r * cs + g, d, d); }
+    function paint() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = off; for (var i = lit; i < N; i++) dot(i);
+      ctx.fillStyle = key; for (i = 0; i < lit; i++) dot(i);
+    }
+    function colours() { key = tok('--key', tile); off = tok('--track', tile); }
+    function size() {
+      var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+      var cell = Math.min(w / COLS, h / ROWS), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.style.width = (cell * COLS) + 'px'; cv.style.height = (cell * ROWS) + 'px';
+      cv.width = Math.round(cell * COLS * dpr); cv.height = Math.round(cell * ROWS * dpr);
+      cs = cv.width / COLS; d = Math.max(1, cs * 0.62); g = (cs - d) / 2;
+      paint();
+    }
+    function set(n) {
+      if (n < lit) { lit = n; paint(); }
+      else if (n > lit) { ctx.fillStyle = key; for (var i = lit; i < n; i++) dot(i); lit = n; }
+      if (n !== shown) { num.textContent = n.toLocaleString('en-US'); shown = n; num.classList.toggle('is-glow', n === N); }
+    }
+    colours(); new ResizeObserver(size).observe(box); size();
+    if (RM) { set(N); onVisible(tile, function (v) { if (v && tok('--key', tile) !== key) { colours(); paint(); } }); return; }
+    rafLoop(tile, function (dt) {
+      acc += dt;
+      if (tok('--key', tile) !== key) { colours(); paint(); }
+      var t = acc % (SWEEP + HOLD);
+      set(Math.min(N, Math.floor(t / SWEEP * N)));
+    });
+  }
+
+  function curves() {
+    var host = $('#t-curves .cv');
+    var SPEC = [['--ease-out', '--dur-enter'], ['--ease-push', '--dur-push'], ['--ease-in-out', '--dur-zoom'], ['--ease-count', '--dur-count'], ['--ease-flip', '--dur-flip']];
+    var items = SPEC.map(function (s) {
+      var e = tok(s[0]), p = (e.match(/-?[\d.]+/g) || [0, 0, 1, 1]).map(Number), dur = parseFloat(tok(s[1]));
+      return { name: s[0], ease: e, p: p, dur: dur };
+    });
+    var CYCLE = Math.max.apply(null, items.map(function (i) { return i.dur; })) + 1100, anims = [];
+    items.forEach(function (it) {
+      var el = document.createElement('div'); el.className = 'crv';
+      var c = it.p, d = 'M0 100 C' + (c[0] * 100) + ' ' + (100 - c[1] * 100) + ' ' + (c[2] * 100) + ' ' + (100 - c[3] * 100) + ' 100 0';
+      el.innerHTML = '<div class="crv__plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="crv__ref" d="M0 100 L100 0"/><path class="crv__line" d="' + d + '"/></svg><i class="crv__x"><i class="crv__y"><b class="crv__dot"></b></i></i></div><div class="crv__track"><i class="crv__m"><b class="crv__dot"></b></i></div><span class="cap">' + it.name + '</span>';
+      host.appendChild(el);
+      var o = it.dur / CYCLE;
+      function run(node, from, to, easing) {
+        var a = node.animate([{ transform: from, easing: easing, offset: 0 }, { transform: to, offset: o }, { transform: to, offset: 1 }], { duration: CYCLE, iterations: Infinity });
+        anims.push({ a: a, dur: it.dur });
+      }
+      run($('.crv__x', el), 'translateX(0)', 'translateX(100%)', 'linear');
+      run($('.crv__y', el), 'translateY(0)', 'translateY(-100%)', it.ease);
+      run($('.crv__m', el), 'translateX(0)', 'translateX(100%)', it.ease);
+    });
+    if (RM) { anims.forEach(function (x) { x.a.currentTime = x.dur; x.a.pause(); }); return; }
+    onVisible($('#t-curves'), function (v) { anims.forEach(function (x) { if (v) x.a.play(); else x.a.pause(); }); });
+  }
+
+  function timeline() {
+    var tile = $('#t-timeline'), plot = $('.tl__plot', tile), axis = $('.tl__axis', tile), T = 1800, HOLD = 1100;
+    var E = W26.ease, lin = function (x) { return x; };
+    var ROWS = [
+      { s: 0, d: 380, e: E.push, n: '380', cls: 'tl__row--push' },
+      { s: 200, d: 650, e: E.out, n: '650' },
+      { s: 300, d: 650, e: E.out, n: '+100' },
+      { s: 400, d: 650, e: E.out, n: '+200' },
+      { s: 1000, d: 770, e: lin, n: '+800 · 770', pre: true }
+    ];
+    ROWS.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'tl__row' + (r.cls ? ' ' + r.cls : '');
+      var at = r.pre ? r.s / T * 100 : (r.s + r.d) / T * 100;
+      row.innerHTML = '<div class="tl__bar" style="left:' + (r.s / T * 100) + '%;width:' + (r.d / T * 100) + '%"><i class="tl__fill"></i></div><span class="cap tl__n' + (r.pre ? ' tl__n--pre' : '') + '" style="left:' + at + '%">' + r.n + '</span>';
+      plot.appendChild(row); r.fill = $('.tl__fill', row);
+    });
+    [0, 500, 1000, 1500].forEach(function (ms) { var s = document.createElement('span'); s.className = 'cap'; s.style.left = (ms / T * 100) + '%'; s.textContent = ms; axis.appendChild(s); });
+    var head = document.createElement('i'); head.className = 'tl__head'; head.innerHTML = '<span class="cap">0</span>'; plot.appendChild(head);
+    var readout = $('.cap', head), acc = 0;
+    function draw(t) {
+      head.style.left = (t / T * 100) + '%'; readout.textContent = Math.round(t);
+      ROWS.forEach(function (r) { r.fill.style.transform = 'scaleX(' + r.e(clamp((t - r.s) / r.d, 0, 1)).toFixed(4) + ')'; });
+    }
+    if (RM) { draw(T); return; }
+    draw(0);
+    rafLoop(tile, function (dt) { acc = (acc + dt) % (T + HOLD); draw(Math.min(acc, T)); });
+  }
+
+  function fields() {
+    $$('#t-fields .w26-story').forEach(function (st) {
+      fit(st, 402, 874, 0);
+      art($('canvas', st), { res: 64 });
+      grain($('.w26-grain', st));
+    });
+  }
+
+  function type() {
+    var tile = $('#t-type'), done = false;
+    onVisible(tile, function (v) { if (v && !done) { done = true; W26.Reveal(tile); } });
+  }
+
+  function card() {
+    var tile = $('#t-card'), scene = $('.w26-cardscene', tile), c = $('.w26-card', tile);
+    fit(scene, 325, 455, 34);
+    function flip() { c.classList.toggle('is-flipped'); }
+    c.addEventListener('click', flip);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    if (!RM) looper(tile, function (later) { later(function f() { flip(); later(f, 4200); }, 2600); });
+  }
+
+  function pack() {
+    var tile = $('#t-pack'), p = $('.w26-pack', tile), busy = false, ease = tok('--ease-out');
+    fit(p, 353, 524, 30);
+    function reset() {
+      p.classList.remove('is-ripped'); busy = false;
+      if (!RM) p.animate([{ opacity: 0, translate: '0 48px' }, { opacity: 1, translate: '0 0' }], { duration: 650, easing: ease });
+    }
+    function rip() { if (busy) return; busy = true; p.classList.add('is-ripped'); setTimeout(reset, RM ? 900 : 2300); }
+    p.addEventListener('click', rip);
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rip(); } });
+    if (!RM) looper(tile, function (later) { later(function f() { rip(); later(f, 7600); }, 2400); });
+  }
+
+  function years() {
+    var tile = $('#t-years'), chips = $('.w26-chips', tile), cv = $('.yc__streaks', tile);
+    var yr = $('.yc__year', tile), sg = $('.yc__song', tile), cover = $('.yc__cover', tile), box = [yr, cover, sg];
+    var SONGS = ['Paper Rooftops', 'Second Monsoon', 'Glass Harbor', 'Slow Orbit', 'Midnight Chai'];
+    var streaks = pausable(cv, function () { return W26.Streaks(cv, {}); });
+    var n = $$('.w26-chip', chips).length;
+    var yc = W26.YearChips(chips, { start: 3, themeTarget: tile, onChange: function (i, chip, instant) {
+      function fill() { yr.textContent = chip.textContent; sg.textContent = SONGS[i % SONGS.length]; cover.className = 'yc__cover w26-ph w26-ph--' + (i % 6 + 1); }
+      if (instant || RM) { fill(); return; }
+      box.forEach(function (e) { e.style.transition = 'opacity 83ms linear'; e.style.opacity = 0; });
+      var s = streaks.get(); if (s) { s.warp(true); setTimeout(function () { var s2 = streaks.get(); if (s2) s2.warp(false); }, 470); }
+      setTimeout(function () { fill(); box.forEach(function (e) { e.style.transition = 'opacity 430ms linear'; e.style.opacity = 1; }); }, 280);
+    } });
+    var row = $('.w26-chips__row', chips);
+    new ResizeObserver(function () {
+      var c = $('.w26-chip[aria-pressed="true"]', chips); if (!c) return;
+      row.style.transition = 'none';
+      row.style.transform = 'translateX(' + (chips.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2)) + 'px)';
+      void row.offsetWidth; row.style.transition = '';
+    }).observe(chips);
+    if (!RM) looper(tile, function (later) { later(function f() { yc.select((yc.index() + 1) % n); later(f, 2600); }, 2000); });
+  }
+
+  function chrome() {
+    var tile = $('#t-chrome'), strip = $('.chrome', tile), bar = W26.TopBar();
+    strip.insertBefore(bar.el, strip.firstChild);
+    $('.w26-next .w26-iconbtn', strip).innerHTML = W26.icons.down;
+    fit(strip, 402, 210, 10);
+    var timerEl = $('.w26-timer', strip), controls = $('.w26-controls', strip), badge = $('.w26-badge', strip), tm = null, k = 0;
+    var SONGS = [['Slow Orbit', 'Kite Season'], ['Midnight Chai', 'Neon Mango'], ['Glass Harbor', 'Velvet Static'], ['Second Monsoon', 'Asha & the Loop'], ['Paper Rooftops', 'Low Tide Radio']];
+    if (RM) { bar.nowPlaying.open(SONGS[0][0], SONGS[0][1]); W26.Timer(timerEl, { duration: 1, onDone: function () { controls.classList.add('is-in'); badge.classList.add('is-on'); } }); return; }
+    function halt() { if (tm) tm.stop(); tm = null; controls.classList.remove('is-in'); badge.classList.remove('is-on'); timerEl.classList.remove('is-done'); bar.nowPlaying.close(); }
+    function cycle(later) {
+      var s = SONGS[k++ % SONGS.length];
+      bar.nowPlaying.open(s[0], s[1]);
+      later(function () {
+        tm = W26.Timer(timerEl, { duration: 3000, onDone: function () {
+          controls.classList.add('is-in');
+          later(function () { badge.classList.add('is-on'); }, 700);
+          later(function () { halt(); later(function () { cycle(later); }, 700); }, 2900);
+        } });
+      }, 450);
+    }
+    looper(tile, cycle, halt);
+  }
+
+  function collage() {
+    var tile = $('#t-collage'), col = $('.w26-collage', tile), kids = $$('[data-reveal]', col);
+    fit(col, 354, 300, 18);
+    if (RM) { W26.Reveal(col); return; }
+    function hide() {
+      kids.forEach(function (t) { t.style.transition = 'none'; t.classList.remove('is-in', 'is-wiggle'); });
+      void col.offsetWidth;
+      kids.forEach(function (t) { t.style.transition = ''; });
+    }
+    function cycle(later) {
+      hide();
+      later(function () {
+        W26.Reveal(col);
+        later(function () {
+          var t = kids[0]; t.classList.remove('is-wiggle'); void t.offsetWidth; t.classList.add('is-wiggle');
+          later(function () { cycle(later); }, 2600);
+        }, 1600);
+      }, 250);
+    }
+    looper(tile, cycle);
+  }
+
+  function init() {
+    if (!window.W26) return;
+    [title, phone, themes, frames, curves, timeline, fields, type, card, pack, years, chrome, collage].forEach(function (fn) {
+      try { fn(); } catch (err) { if (window.console) console.error(err); }
+    });
+  }
+  var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(init, init);
+})();
+</script>
+</body>
+</html>

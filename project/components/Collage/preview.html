@@ -1,0 +1,28 @@
+<!-- @dsCard group="Lists and media" height=420 width=860 subtitle="Five overlapping covers, straight or tilted" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collage</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.w26-collage > :not([data-reveal]) { transform: rotate(var(--tilt, 0deg)); }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="w26-collage w26-collage--tilt" id="c1"><div class="w26-ph w26-ph--4" data-reveal="tile"></div><div class="w26-ph w26-ph--2" data-reveal="tile"></div><div class="w26-ph w26-ph--5" data-reveal="tile"></div><div class="w26-ph w26-ph--3" data-reveal="tile"></div><div class="w26-ph w26-ph--6" data-reveal="tile"></div></div><p class="cap">Tilted: sizes fall with rank</p></div>
+<div class="col"><div class="w26-collage w26-collage--grid" id="c2"><div class="w26-ph w26-ph--1" data-reveal="tile"></div><div class="w26-ph w26-ph--5" data-reveal="tile"></div><div class="w26-ph w26-ph--2" data-reveal="tile"></div><div class="w26-ph w26-ph--6" data-reveal="tile"></div><div class="w26-ph w26-ph--4" data-reveal="tile"></div></div><p class="cap">Straight: five equal squares</p></div>
+<p class="w26-note"><button class="w26-pill w26-pill--sm" id="again">Replay</button> <button class="w26-pill w26-pill--sm" id="wig">Wiggle the first</button></p>
+<script>
+var cs = [document.getElementById('c1'), document.getElementById('c2')];
+function run() { cs.forEach(function (c) { W26.Reveal.reset(c); }); setTimeout(function () { cs.forEach(function (c) { W26.Reveal(c); }); }, 80); }
+document.getElementById('again').addEventListener('click', run);
+document.getElementById('wig').addEventListener('click', function () { cs.forEach(function (c) { var t = c.firstElementChild; t.classList.remove('is-wiggle'); void t.offsetWidth; t.classList.add('is-wiggle'); }); });
+if (window.W26) cs.forEach(function (c) { W26.Reveal(c); });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

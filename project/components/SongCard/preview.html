@@ -1,0 +1,23 @@
+<!-- @dsCard group="Lists and media" height=600 subtitle="One song: cover, title, artist, a line of data" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SongCard</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+</style>
+</head>
+<body class="w26-stage">
+<div class="col"><section class="w26-story w26-story--half" data-w26-story data-w26-play data-glows data-grain data-now="Slow Orbit|Kite Season" data-timer="4100" data-next data-share="Share this story"><div class="w26-story__body w26-story__body--top" style="padding-top:190px"><div class="w26-cover w26-ph w26-ph--4" data-reveal style="margin-bottom:34px"></div><div class="w26-songmeta"><p class="w26-eyebrow" data-reveal>Your top song</p><h2 class="w26-h" data-reveal>Slow Orbit</h2><p class="w26-body w26-body--strong" data-reveal>Kite Season</p><p class="w26-body" data-reveal="fade" data-delay="650">You played it <b>212 times</b>, mostly<br>on <b>Sunday evenings</b>.</p></div></div></section></div>
+<p class="w26-note"><button class="w26-pill w26-pill--sm" data-w26-replay>Replay</button></p>
+<script>
+
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

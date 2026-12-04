@@ -1,0 +1,24 @@
+<!-- @dsCard group="Story frame" height=290 width=900 subtitle="The line that fills, then lets the controls in" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.crop { height: 130px; } .crop > .w26-story { bottom: 0; }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="crop"><section class="w26-story" data-w26-story data-w26-play data-art="arcs" data-grain data-bar="none" data-timer="1800" data-next></section></div><p class="cap">1.8 s, a teaser page</p></div>
+<div class="col"><div class="crop"><section class="w26-story" data-theme="coral" data-w26-story data-w26-play data-art="rings" data-grain data-bar="none" data-timer="4200" data-next data-share="Share this story" data-badge="TOP|20"></section></div><p class="cap">4.2 s, a page with a reveal</p></div>
+<p class="w26-note"><button class="w26-pill w26-pill--sm" data-w26-replay>Replay</button></p>
+<script>
+
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

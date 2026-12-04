@@ -1,0 +1,23 @@
+<!-- @dsCard group="Actions" height=150 subtitle="A round two-line toggle" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+body.w26-stage { background: linear-gradient(100deg, var(--ground) 30%, var(--ramp-2)); gap: 28px; }</style>
+</head>
+<body class="w26-stage w26-stage--center">
+<div class="col"><button class="w26-badge" id="b1">TOP<b>20</b></button><p class="cap">Off</p></div>
+<div class="col"><button class="w26-badge is-on" id="b2">TOP<b>20</b></button><p class="cap">On</p></div>
+<script>
+['b1', 'b2'].forEach(function (id) { var b = document.getElementById(id); b.addEventListener('click', function () { b.classList.toggle('is-on'); }); });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

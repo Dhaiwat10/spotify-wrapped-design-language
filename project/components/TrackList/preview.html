@@ -1,0 +1,30 @@
+<!-- @dsCard group="Lists and media" height=600 width=1290 subtitle="Stepped artwork, centred names, two-line rows" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackList</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.w26-tracklist .w26-thumb { width: var(--thumb); height: var(--thumb); }</style>
+</head>
+<body class="w26-stage">
+<div class="col" data-theme="coral" style="width:370px"><ol class="w26-tracklist">
+<li><span class="w26-tracklist__n">1</span><span class="w26-thumb w26-ph w26-ph--2"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Slow Orbit</span><span class="w26-tracklist__a">Kite Season</span></span></li>
+<li><span class="w26-tracklist__n">2</span><span class="w26-thumb w26-ph w26-ph--4"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Midnight Chai</span><span class="w26-tracklist__a">Neon Mango</span></span></li>
+<li><span class="w26-tracklist__n">3</span><span class="w26-thumb w26-ph w26-ph--5"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Glass Harbor</span><span class="w26-tracklist__a">Velvet Static</span></span></li>
+<li><span class="w26-tracklist__n">4</span><span class="w26-thumb w26-ph w26-ph--1"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Second Monsoon</span><span class="w26-tracklist__a">Asha &amp; the Loop</span></span></li>
+<li><span class="w26-tracklist__n">5</span><span class="w26-thumb w26-ph w26-ph--6"></span><span class="w26-tracklist__text"><span class="w26-tracklist__t">Paper Rooftops</span><span class="w26-tracklist__a">Low Tide Radio</span></span></li>
+</ol><p class="cap">.w26-tracklist: artwork steps down with rank</p></div>
+<div class="col" style="width:330px;justify-content:center"><ol class="w26-names"><li><i>1</i>Kite Season</li><li><i>2</i>Neon Mango</li><li><i>3</i>Velvet Static</li><li><i>4</i>Asha &amp; the Loop</li><li><i>5</i>Low Tide Radio</li></ol><p class="cap">.w26-names: centred, one line each</p></div>
+<div class="col" data-theme="lime" style="width:330px;justify-content:center"><ol class="w26-pairs"><li><i>1</i><div><b>Saffron Sky</b><span>Kite Season</span></div></li><li><i>2</i><div><b>Night Bus Home</b><span>Neon Mango</span></div></li><li><i>3</i><div><b>Static Bloom</b><span>Velvet Static</span></div></li><li><i>4</i><div><b>Marigold Hour</b><span>Asha &amp; the Loop</span></div></li><li><i>5</i><div><b>Low Tide</b><span>Low Tide Radio</span></div></li></ol><p class="cap">.w26-pairs: title over artist, left aligned</p></div>
+<script>
+
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

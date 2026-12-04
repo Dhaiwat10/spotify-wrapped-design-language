@@ -1,0 +1,23 @@
+<!-- @dsCard group="Backgrounds" height=350 width=900 subtitle="Monochrome film grain over art, 12 frames a second" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.crop { height: 262px; } .crop > .w26-story { top: 0; }</style>
+</head>
+<body class="w26-stage">
+<div class="col"><div class="crop"><section class="w26-story" data-theme="coral" data-w26-story data-art="rings" data-bar="none"></section></div><p class="cap">Art alone</p></div>
+<div class="col"><div class="crop"><section class="w26-story" data-theme="coral" data-w26-story data-art="rings" data-grain data-bar="none"></section></div><p class="cap">With grain</p></div>
+<script>
+
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

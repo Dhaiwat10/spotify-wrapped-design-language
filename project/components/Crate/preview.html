@@ -1,0 +1,30 @@
+<!-- @dsCard group="Lists and media" height=520 subtitle="Flick through record sleeves" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+</style>
+</head>
+<body class="w26-stage">
+<div class="col" style="width:402px"><div class="w26-crate" id="cr"><div class="w26-ph w26-ph--6"></div><div class="w26-ph w26-ph--3"></div><div class="w26-ph w26-ph--5"></div><div class="w26-ph w26-ph--2"></div><div class="w26-ph w26-ph--4"></div></div>
+<div class="w26-songmeta" id="sm" style="margin-top:26px"><p class="w26-eyebrow">Your #1 album</p><h2 class="w26-h" id="ti">Saffron Sky</h2><p class="w26-body w26-body--strong" id="ar">Kite Season</p></div>
+<p class="cap">Drag the front sleeve aside · <button class="w26-pill w26-pill--sm" id="nx">Next</button> <button class="w26-pill w26-pill--sm" id="ng">Nudge</button></p></div>
+<script>
+var albums = [['Saffron Sky', 'Kite Season'], ['Night Bus Home', 'Neon Mango'], ['Static Bloom', 'Velvet Static'], ['Marigold Hour', 'Asha & the Loop'], ['Low Tide', 'Low Tide Radio']];
+var crate = window.W26 && W26.Crate(document.getElementById('cr'), { meta: document.getElementById('sm'), onChange: function (i) {
+  document.getElementById('ti').textContent = albums[i][0]; document.getElementById('ar').textContent = albums[i][1];
+  document.querySelector('#sm .w26-eyebrow').textContent = 'Your #' + (i + 1) + ' album';
+} });
+document.getElementById('nx').addEventListener('click', function () { crate.next(); });
+document.getElementById('ng').addEventListener('click', function () { crate.nudge(); });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>

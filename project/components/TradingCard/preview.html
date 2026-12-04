@@ -1,0 +1,58 @@
+<!-- @dsCard group="Cards" height=640 width=900 subtitle="An arched card with a spine; tap to flip, swipe to deal" -->
+<!doctype html>
+<html lang="en" data-theme="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingCard</title>
+<style>
+.cap { margin: 8px 0 0; font: 400 12px/16px var(--font-body); color: var(--white-muted); text-align: center; }
+.col { display: flex; flex-direction: column; align-items: center; }
+.crop { position: relative; width: 402px; overflow: hidden; flex: none; background: var(--ground); }
+.crop > .w26-story { position: absolute; left: 0; }
+.zone { display: flex; flex-direction: column; align-items: center; }</style>
+</head>
+<body class="w26-stage">
+<div class="zone"><p class="w26-eyebrow w26-eyebrow--rank" id="rk" style="color:var(--key)">#1</p><div class="w26-cardscene w26-cardscene--stack" id="stack"><i class="w26-sparkle" style="left:-26px;top:150px;z-index:60"></i><i class="w26-sparkle" style="right:-34px;top:372px;z-index:60;transform:scale(0.7)"></i><i class="w26-sparkle" style="right:-18px;top:96px;z-index:60;transform:scale(0.45)"></i>
+<div class="w26-card"><div class="w26-card__face">
+  <div class="w26-card__photo"><span class="w26-ph w26-ph--4"></span></div>
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
+  <h3 class="w26-card__name">Kite Season</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>20,736</dd></div><div><dt>Top fan</dt><dd>0.5<small>%</small></dd></div></dl><i class="w26-card__glitter"></i>
+</div>
+<div class="w26-card__face w26-card__face--back">
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 1</span></div>
+  <h3 class="w26-card__name">Kite<br>Season</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>First played</dt><dd>Jan 3</dd></div><div><dt>Songs played</dt><dd>148</dd></div><div><dt>Longest streak</dt><dd>41 days<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>July</dd></div></dl>
+</div></div>
+<div class="w26-card"><div class="w26-card__face">
+  <div class="w26-card__photo"><span class="w26-ph w26-ph--2"></span></div>
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 2</span></div>
+  <h3 class="w26-card__name">Neon Mango</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>12,410</dd></div><div><dt>Top fan</dt><dd>2<small>%</small></dd></div></dl>
+</div>
+<div class="w26-card__face w26-card__face--back">
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 2</span></div>
+  <h3 class="w26-card__name">Neon<br>Mango</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>First played</dt><dd>Feb 14</dd></div><div><dt>Songs played</dt><dd>96</dd></div><div><dt>Longest streak</dt><dd>19 days<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>March</dd></div></dl>
+</div></div>
+<div class="w26-card"><div class="w26-card__face">
+  <div class="w26-card__photo"><span class="w26-ph w26-ph--5"></span></div>
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 3</span></div>
+  <h3 class="w26-card__name">Velvet Static</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>Minutes</dt><dd>9,082</dd></div><div><dt>Top fan</dt><dd>4<small>%</small></dd></div></dl>
+</div>
+<div class="w26-card__face w26-card__face--back">
+  <div class="w26-card__spine"><span class="w26-card__disc"></span><span class="w26-card__lockup">2026 <em>RECAP</em></span><span class="w26-card__role">TOP ARTIST</span><span class="w26-card__score">NO. 3</span></div>
+  <h3 class="w26-card__name">Velvet<br>Static</h3><i class="w26-card__rule"></i>
+  <dl class="w26-card__stats"><div><dt>First played</dt><dd>Jan 1</dd></div><div><dt>Songs played</dt><dd>71</dd></div><div><dt>Longest streak</dt><dd>12 days<span class="w26-card__tag">TIED</span></dd></div><div><dt>Peak month</dt><dd>October</dd></div></dl>
+</div></div>
+</div><p class="w26-hint w26-hint--sm">Tap to flip · swipe left for the next · <button class="w26-pill w26-pill--sm" id="rs">Reset</button></p></div>
+<div class="zone"><p class="w26-eyebrow w26-eyebrow--rank" style="color:var(--key)">&nbsp;</p><div class="w26-cardscene" style="margin-bottom:39px"><div class="w26-card w26-card--locked"><div class="w26-card__face"><div class="w26-card__spine"></div></div></div></div><p class="cap">Before the reveal: matte black, spine only</p></div>
+<script>
+var stack = window.W26 && W26.CardStack(document.getElementById('stack'), { onChange: function (i) { document.getElementById('rk').textContent = '#' + (i + 1); } });
+document.getElementById('rs').addEventListener('click', function (e) { e.stopPropagation(); stack.reset(); document.getElementById('rk').textContent = '#1'; });
+if (window.W26) W26.mount();
+</script>
+</body>
+</html>
